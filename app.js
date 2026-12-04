@@ -530,6 +530,21 @@ function savePlanProgress() {
 
 const DWELLING_PLAN_ID = "csv-1770836983614";
 let meditationWeeks = {};
+let bundledReadingIntros = new Map();
+
+function readingIntroKey(entry, body) {
+  return JSON.stringify([entry.dayIndex, entry.reference, entry.title, body]);
+}
+
+function getReadingIntro(plan, entry) {
+  if (!entry) return "";
+  const body = entry.body || "";
+  // Previously installed devices keep a local copy of the built-in plan.
+  // Apply copyedits only where the reader still has the exact original text.
+  return plan?.id === DWELLING_PLAN_ID
+    ? bundledReadingIntros.get(readingIntroKey(entry, body)) ?? body
+    : body;
+}
 let shownMeditationWeek = null;
 
 async function loadBundledJson(path) {
@@ -982,7 +997,7 @@ function renderCurrentEntry() {
   readingTitle.textContent = entry?.title || "Untitled";
   const reference = entry?.reference || "";
   scriptureReference.textContent = reference ? ` · ${reference}` : "";
-  renderBodyText(entry?.body || "");
+  renderBodyText(getReadingIntro(plan, entry));
   readingQuestions.textContent = entry?.questions || "";
   readingPrayer.textContent = entry?.prayer || "";
 
@@ -1137,6 +1152,9 @@ async function init() {
   if (meditations?.version === 1 && meditations.weeks) {
     meditationWeeks = meditations.weeks;
   }
+  bundledReadingIntros = new Map((defaultPlan?.entries ?? [])
+    .filter(entry => typeof entry.previousBody === "string")
+    .map(entry => [readingIntroKey(entry, entry.previousBody), entry.body]));
   state.plans = loadPlans(defaultPlan);
   state.activePlanId = loadActivePlanId(state.plans, defaultPlan);
   state.planProgress = loadPlanProgress();
