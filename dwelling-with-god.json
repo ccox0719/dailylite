@@ -1071,83 +1071,93 @@
     {
       "title": "Welcomed by Faith",
       "reference": "Mark 11",
-      "body": "Jesus receives praise while pointing to faith over appearances. God looks for trust, not performance. Faith opens the way to fruitfulness.",
+      "body": "Jesus rides into Jerusalem to a crowd’s welcome, then returns to the temple the next day. Notice how Mark places the story of the fig tree around what Jesus does in the temple.",
       "questions": "What does trusting God look like in my current circumstances?",
       "prayer": "Lord, strengthen my faith and dependence on You.",
-      "dayIndex": 119
+      "dayIndex": 119,
+      "previousBody": "Jesus receives praise while pointing to faith over appearances. God looks for trust, not performance. Faith opens the way to fruitfulness."
     },
     {
       "title": "Loving God Fully",
       "reference": "Mark 12",
-      "body": "Jesus centers everything on loving God and others. True devotion flows from wholehearted love. Relationship is the foundation of obedience.",
+      "body": "Religious leaders question Jesus in the temple, and one scribe asks which command matters most. Listen to how Jesus puts love for God and love for neighbor together in His answer.",
       "questions": "How wholehearted is my love for God right now?",
       "prayer": "God, draw my heart into deeper love for You and others.",
-      "dayIndex": 120
+      "dayIndex": 120,
+      "previousBody": "Jesus centers everything on loving God and others. True devotion flows from wholehearted love. Relationship is the foundation of obedience."
     },
     {
       "title": "Watchful and Near",
       "reference": "Mark 13",
-      "body": "Jesus speaks of upheaval and uncertainty, not to stir fear but to awaken faith. He calls His followers to stay awake, attentive to His presence in the midst of change. The future is not meant to be mastered, but trusted into His hands.",
+      "body": "As Jesus leaves the temple, a disciple marvels at its buildings, and Jesus tells him they will come down. When the disciples ask what to expect, listen for the instructions Jesus repeats about staying alert.",
       "questions": "Where do I feel anxious about what lies ahead, and how might Jesus be inviting me to trust rather than predict?",
       "prayer": "Lord, steady my heart when the future feels uncertain. Teach me to stay awake to You rather than afraid of what is coming.",
-      "dayIndex": 121
+      "dayIndex": 121,
+      "previousBody": "Jesus speaks of upheaval and uncertainty, not to stir fear but to awaken faith. He calls His followers to stay awake, attentive to His presence in the midst of change. The future is not meant to be mastered, but trusted into His hands."
     },
     {
       "title": "A Table and a Garden",
       "reference": "Mark 14",
-      "body": "In one chapter, devotion and betrayal stand side by side. Jesus receives love, endures abandonment, and chooses obedience in anguish. Even when misunderstood and alone, He entrusts Himself fully to the Father.",
+      "body": "A woman pours perfume on Jesus, and some at the table object. As the chapter moves from that meal to Gethsemane, notice what Jesus says about her act and what He asks of His disciples.",
       "questions": "When obedience feels costly or lonely, what helps me remain honest with God rather than withdrawing?",
       "prayer": "Father, meet me in my weakness and help me choose Your will with trust, even when the cost feels heavy.",
-      "dayIndex": 122
+      "dayIndex": 122,
+      "previousBody": "In one chapter, devotion and betrayal stand side by side. Jesus receives love, endures abandonment, and chooses obedience in anguish. Even when misunderstood and alone, He entrusts Himself fully to the Father."
     },
     {
       "title": "The Silent King",
       "reference": "Mark 15",
-      "body": "Jesus is condemned without defense and suffers without retaliation. His silence reveals a deeper strength rooted in love and surrender. Even in death, He remains faithful to His purpose.",
+      "body": "Pilate questions Jesus, the crowd calls for Barabbas to be released, and soldiers lead Jesus out to be crucified. Watch who speaks after Jesus dies and what he says about Him.",
       "questions": "What does Jesus’ silence teach me about how I respond when I feel wronged or misunderstood?",
       "prayer": "Jesus, shape my heart to trust You when words fail and injustice feels overwhelming.",
-      "dayIndex": 123
+      "dayIndex": 123,
+      "previousBody": "Jesus is condemned without defense and suffers without retaliation. His silence reveals a deeper strength rooted in love and surrender. Even in death, He remains faithful to His purpose."
     },
     {
       "title": "Risen and Sending",
       "reference": "Mark 16",
-      "body": "The resurrection interrupts grief with hope and fear with purpose. Jesus meets His followers not with rebuke, but with commission. Life with Him always moves outward in trust.",
+      "body": "Three women go to Jesus’ tomb at sunrise, carrying spices to anoint Him. Notice what they find when they arrive and what message they’re asked to take to the disciples.",
       "questions": "How does the resurrection invite me to live with courage rather than hesitation today?",
       "prayer": "Risen Lord, let Your victory reshape how I face this day and where You are sending me.",
-      "dayIndex": 124
+      "dayIndex": 124,
+      "previousBody": "The resurrection interrupts grief with hope and fear with purpose. Jesus meets His followers not with rebuke, but with commission. Life with Him always moves outward in trust."
     },
     {
       "title": "Drawing Near",
       "reference": "Leviticus 1",
-      "body": "God invites His people to approach Him thoughtfully and intentionally. The offering shows that closeness with God involves trust, cost, and willingness. He makes a way for relationship.",
+      "body": "The Lord speaks to Moses from the tent of meeting and gives instructions for burnt offerings. Notice what stays the same and what changes when the offering comes from the herd, the flock, or the birds.",
       "questions": "What does drawing near to God cost me personally, and where do I resist that cost?",
       "prayer": "God, help me come to You openly and without reserve, trusting that You welcome me.",
-      "dayIndex": 125
+      "dayIndex": 125,
+      "previousBody": "God invites His people to approach Him thoughtfully and intentionally. The offering shows that closeness with God involves trust, cost, and willingness. He makes a way for relationship."
     },
     {
       "title": "Given in Gratitude",
       "reference": "Leviticus 2",
-      "body": "The grain offering reflects everyday work offered back to God. Ordinary things become meaningful when given with gratitude and care. God values the posture of the heart behind the gift.",
+      "body": "Israel can bring grain as an offering in several forms, including flour, cakes, or roasted firstfruits. Look for the ingredient God tells them never to leave out.",
       "questions": "How might I offer my daily work to God with greater attentiveness and gratitude?",
       "prayer": "Lord, receive the simple parts of my life as an offering shaped by thankfulness.",
-      "dayIndex": 126
+      "dayIndex": 126,
+      "previousBody": "The grain offering reflects everyday work offered back to God. Ordinary things become meaningful when given with gratitude and care. God values the posture of the heart behind the gift."
     },
     {
       "title": "Shared Peace",
       "reference": "Leviticus 3",
-      "body": "The peace offering celebrates restored relationship and shared joy. It reminds God’s people that communion with Him leads to wholeness, not distance. Peace flows from nearness.",
+      "body": "The Lord gives instructions for peace offerings from the herd or flock. Notice which parts are placed on the altar, and what the final instruction says about fat and blood.",
       "questions": "Where do I long for deeper peace with God or others?",
       "prayer": "God of peace, draw me into the wholeness You desire for my life.",
       "dayIndex": 127,
-      "date": "2026-05-08"
+      "date": "2026-05-08",
+      "previousBody": "The peace offering celebrates restored relationship and shared joy. It reminds God’s people that communion with Him leads to wholeness, not distance. Peace flows from nearness."
     },
     {
       "title": "Taking Sin Seriously",
       "reference": "Leviticus 4",
-      "body": "This chapter shows that sin disrupts relationship, even unintentionally. God provides a path toward restoration, revealing His desire to heal rather than shame. Accountability opens the door to mercy.",
+      "body": "The Lord gives instructions for what to do when someone sins unintentionally. Watch how the offering changes depending on whether it’s a priest, the whole community, a leader, or an individual.",
       "questions": "How do I usually respond when I become aware of my own failure?",
       "prayer": "Merciful God, help me face my sin honestly and receive Your restoring grace.",
-      "dayIndex": 128
+      "dayIndex": 128,
+      "previousBody": "This chapter shows that sin disrupts relationship, even unintentionally. God provides a path toward restoration, revealing His desire to heal rather than shame. Accountability opens the door to mercy."
     },
     {
       "title": "Naming What Breaks Us",
