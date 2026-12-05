@@ -889,83 +889,93 @@
     {
       "title": "Fragrance of Prayer",
       "reference": "Exodus 30",
-      "body": "God invites continual prayer as a pleasing offering. Prayer rises daily, not only in moments of crisis. It reflects ongoing relationship.",
+      "body": "God gives Moses instructions for the incense altar and other parts of worship at the tabernacle. Notice what Aaron is to do at the incense altar when he tends the lamps in the morning and at twilight.",
       "questions": "How regular and honest is my conversation with God?",
       "prayer": "God, draw me into steady, sincere prayer with You.",
-      "dayIndex": 99
+      "dayIndex": 99,
+      "previousBody": "God invites continual prayer as a pleasing offering. Prayer rises daily, not only in moments of crisis. It reflects ongoing relationship."
     },
     {
       "title": "Marked by Rest",
       "reference": "Exodus 31",
-      "body": "Sabbath is given as a sign of trust, not laziness. Rest declares that God is the source, not our effort. He invites His people to stop and remember.",
+      "body": "God names the craftsmen who will make the tabernacle and its furnishings. Before Moses receives the stone tablets, listen for why Israel must still keep the Sabbath.",
       "questions": "What does rest reveal about what I truly trust?",
       "prayer": "Lord, teach me to rest in You without guilt or fear.",
-      "dayIndex": 100
+      "dayIndex": 100,
+      "previousBody": "Sabbath is given as a sign of trust, not laziness. Rest declares that God is the source, not our effort. He invites His people to stop and remember."
     },
     {
       "title": "Broken Trust",
       "reference": "Exodus 32",
-      "body": "Israel’s impatience leads to misplaced worship. God’s grief reveals the seriousness of turning away, yet mercy still finds a way forward. Failure is met with intercession.",
+      "body": "When Moses is slow to come down from the mountain, the people ask Aaron to make gods to lead them. After Aaron makes the golden calf, notice what Moses appeals to when he pleads for Israel.",
       "questions": "Where am I tempted to replace trust in God with something tangible?",
       "prayer": "God, forgive me for misplaced trust and draw my heart back to You.",
       "dayIndex": 101,
-      "date": "2026-04-17"
+      "date": "2026-04-17",
+      "previousBody": "Israel’s impatience leads to misplaced worship. God’s grief reveals the seriousness of turning away, yet mercy still finds a way forward. Failure is met with intercession."
     },
     {
       "title": "If You Do Not Go With Us",
       "reference": "Exodus 33",
-      "body": "God’s presence becomes the defining need of the journey. Without Him, success is meaningless. Relationship outweighs destination.",
+      "body": "After the golden calf, Israel faces the prospect of traveling on without God in their midst. Listen to Moses explain what really sets Israel apart from other nations.",
       "questions": "What would it look like to value God’s presence over outcomes?",
       "prayer": "Lord, let Your presence be my deepest desire.",
-      "dayIndex": 102
+      "dayIndex": 102,
+      "previousBody": "God’s presence becomes the defining need of the journey. Without Him, success is meaningless. Relationship outweighs destination."
     },
     {
       "title": "Mercy Renewed",
       "reference": "Exodus 34",
-      "body": "God reveals Himself as compassionate and faithful, even after failure. His covenant is renewed through grace. Mercy shapes the future.",
+      "body": "Moses goes back up Sinai with two new stone tablets. Listen to how God describes Himself as He renews the covenant Israel broke.",
       "questions": "How does God’s mercy change the way I see my past mistakes?",
       "prayer": "God, thank You for Your patience and unfailing mercy.",
-      "dayIndex": 103
+      "dayIndex": 103,
+      "previousBody": "God reveals Himself as compassionate and faithful, even after failure. His covenant is renewed through grace. Mercy shapes the future."
     },
     {
       "title": "A Willing Heart",
       "reference": "Exodus 35",
-      "body": "The people give freely in response to God’s grace. Obedience flows from gratitude, not pressure. God delights in willing hearts.",
+      "body": "Moses gathers the people to pass on God’s instructions for the Sabbath and the tabernacle. Notice the different ways people contribute, from bringing materials to spinning yarn.",
       "questions": "What motivates my obedience to God?",
       "prayer": "Lord, shape my heart to respond to You with joy and generosity.",
-      "dayIndex": 104
+      "dayIndex": 104,
+      "previousBody": "The people give freely in response to God’s grace. Obedience flows from gratitude, not pressure. God delights in willing hearts."
     },
     {
       "title": "Faithful Craft",
       "reference": "Exodus 36",
-      "body": "The work of building God’s dwelling continues with care and faithfulness. Every role matters in honoring His presence. Faith is expressed through steady obedience.",
+      "body": "The craftsmen begin work while the people keep bringing offerings morning after morning. Notice why the craftsmen stop what they’re doing and go to Moses.",
       "questions": "Where is God inviting me to serve faithfully without recognition?",
       "prayer": "God, help me honor You in quiet faithfulness.",
-      "dayIndex": 105
+      "dayIndex": 105,
+      "previousBody": "The work of building God’s dwelling continues with care and faithfulness. Every role matters in honoring His presence. Faith is expressed through steady obedience."
     },
     {
       "title": "Holy Detail",
       "reference": "Exodus 37",
-      "body": "Sacred objects are made with intention and reverence. God values careful devotion, even in unseen work. Holiness is woven into the ordinary.",
+      "body": "Bezalel makes the ark and the other furnishings for the tabernacle. Follow the work from the gold-covered ark to the altar where incense will be burned.",
       "questions": "How do I treat the everyday tasks entrusted to me by God?",
       "prayer": "Lord, help me serve You with care in all I do.",
-      "dayIndex": 106
+      "dayIndex": 106,
+      "previousBody": "Sacred objects are made with intention and reverence. God values careful devotion, even in unseen work. Holiness is woven into the ordinary."
     },
     {
       "title": "A Willing Offering",
       "reference": "Exodus 38",
-      "body": "The people give what they have, and it becomes part of God’s dwelling. God receives their offerings and uses them for His purposes. Nothing given is wasted.",
+      "body": "The bronze altar, basin, and courtyard take shape, and the chapter records the materials used. Look for the unexpected source of the bronze for the basin.",
       "questions": "What am I holding back from God that He invites me to offer?",
       "prayer": "God, take what I have and use it for Your glory.",
-      "dayIndex": 107
+      "dayIndex": 107,
+      "previousBody": "The people give what they have, and it becomes part of God’s dwelling. God receives their offerings and uses them for His purposes. Nothing given is wasted."
     },
     {
       "title": "Fully Prepared",
       "reference": "Exodus 39",
-      "body": "The priests’ garments are completed just as God instructed. Obedience prepares the way for His presence. Faithfulness brings readiness.",
+      "body": "The craftsmen finish the priestly garments and bring the completed tabernacle and its furnishings to Moses. Notice what he does after inspecting their work.",
       "questions": "Where might God be preparing me through obedience right now?",
       "prayer": "Lord, prepare me to serve You with humility and trust.",
-      "dayIndex": 108
+      "dayIndex": 108,
+      "previousBody": "The priests’ garments are completed just as God instructed. Obedience prepares the way for His presence. Faithfulness brings readiness."
     },
     {
       "title": "Glory Filling the Space",
