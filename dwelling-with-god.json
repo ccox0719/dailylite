@@ -2430,82 +2430,92 @@
     {
       "title": "Scattered Faith",
       "reference": "Acts 8",
-      "body": "Persecution spreads the message rather than silencing it. God works through disruption. Intimacy grows through unexpected paths.",
+      "body": "Persecution scatters believers from Jerusalem, but they keep sharing the good news wherever they go. Follow Philip from a city in Samaria to a desert road, where a traveler’s question about Isaiah gives him a chance to talk about Jesus.",
       "questions": "Where might God be working through disruption in your life?",
       "prayer": "God, help me trust You when plans change.",
-      "dayIndex": 269
+      "dayIndex": 269,
+      "previousBody": "Persecution spreads the message rather than silencing it. God works through disruption. Intimacy grows through unexpected paths."
     },
     {
       "title": "Changed Direction",
       "reference": "Acts 9",
-      "body": "God meets Saul unexpectedly and redirects his life. Grace transforms purpose. Intimacy begins with surrender.",
+      "body": "Saul is on his way to Damascus to arrest followers of Jesus when Jesus stops him on the road. Notice why Ananias hesitates to visit Saul and what he calls him when he arrives.",
       "questions": "How might God be reshaping your direction right now?",
       "prayer": "Lord, help me respond to Your grace with openness.",
-      "dayIndex": 270
+      "dayIndex": 270,
+      "previousBody": "God meets Saul unexpectedly and redirects his life. Grace transforms purpose. Intimacy begins with surrender."
     },
     {
       "title": "No Partial Welcome",
       "reference": "Acts 10",
-      "body": "God crosses boundaries Peter never intended to cross. The Spirit moves ahead of comfort and custom, inviting obedience before understanding. Intimacy with God grows when we let Him widen our hearts.",
+      "body": "Cornelius, a Roman officer, sends for Peter after a visit from an angel. Watch how Peter’s own vision prepares him to enter Cornelius’s home, and listen for what he says there about whom God welcomes.",
       "questions": "Where might God be challenging your assumptions about who belongs?",
       "prayer": "God, help me follow You beyond my comfort and trust Your heart.",
-      "dayIndex": 271
+      "dayIndex": 271,
+      "previousBody": "God crosses boundaries Peter never intended to cross. The Spirit moves ahead of comfort and custom, inviting obedience before understanding. Intimacy with God grows when we let Him widen our hearts."
     },
     {
       "title": "Changed Minds",
       "reference": "Acts 11",
-      "body": "Peter retells what God has done, and the community slowly yields to grace. God’s work invites reflection and humility, not defensiveness. Relationship deepens when we allow God to correct us.",
+      "body": "When Peter returns to Jerusalem, some believers want to know why he ate with Gentiles. Listen to how Peter tells the story and what changes their minds, then watch the good news reach new people in Antioch.",
       "questions": "How open are you to letting God reshape your understanding?",
       "prayer": "Lord, soften my heart to receive Your correction with trust.",
-      "dayIndex": 272
+      "dayIndex": 272,
+      "previousBody": "Peter retells what God has done, and the community slowly yields to grace. God’s work invites reflection and humility, not defensiveness. Relationship deepens when we allow God to correct us."
     },
     {
       "title": "Unseen Deliverance",
       "reference": "Acts 12",
-      "body": "God works powerfully even when His people feel helpless. Deliverance comes in unexpected ways, reminding us that prayer matters even when outcomes surprise us. Trust rests in God’s power, not predictability.",
+      "body": "Herod has James killed and puts Peter in prison, and the church prays earnestly for Peter. Watch how the people gathered to pray respond when Peter shows up at the gate.",
       "questions": "When have you seen God work beyond what you expected?",
       "prayer": "God, help me trust You even when Your ways surprise me.",
-      "dayIndex": 273
+      "dayIndex": 273,
+      "previousBody": "God works powerfully even when His people feel helpless. Deliverance comes in unexpected ways, reminding us that prayer matters even when outcomes surprise us. Trust rests in God’s power, not predictability."
     },
     {
       "title": "Sent by the Spirit",
       "reference": "Acts 13",
-      "body": "The Spirit sets apart ordinary people for extraordinary work. Calling unfolds through obedience, not certainty. Intimacy grows as we respond to God’s leading step by step.",
+      "body": "While the church in Antioch is worshiping and fasting, the Holy Spirit calls Barnabas and Saul to a new work. When they reach Pisidian Antioch, listen to how Paul traces Israel’s story to Jesus and the forgiveness he offers.",
       "questions": "What step of obedience might God be inviting you to take?",
       "prayer": "Holy Spirit, guide me as I respond to Your direction.",
-      "dayIndex": 274
+      "dayIndex": 274,
+      "previousBody": "The Spirit sets apart ordinary people for extraordinary work. Calling unfolds through obedience, not certainty. Intimacy grows as we respond to God’s leading step by step."
     },
     {
       "title": "Faith Under Pressure",
       "reference": "Acts 14",
-      "body": "Joy and opposition often walk side by side. The apostles remain faithful despite resistance, trusting God through hardship. Relationship with God strengthens through perseverance.",
+      "body": "In Lystra, a man who has never walked stands up, and the crowd mistakes Paul and Barnabas for gods. Notice where the two men direct the crowd’s attention and why they later return to the towns they’ve visited.",
       "questions": "How do challenges shape the way you trust God?",
       "prayer": "Lord, strengthen my faith when following You feels costly.",
-      "dayIndex": 275
+      "dayIndex": 275,
+      "previousBody": "Joy and opposition often walk side by side. The apostles remain faithful despite resistance, trusting God through hardship. Relationship with God strengthens through perseverance."
     },
     {
       "title": "Grace Clarified",
       "reference": "Acts 15",
-      "body": "The early church wrestles honestly with difference and tradition. God’s grace becomes clearer through listening and humility. Unity grows when God’s mercy leads the conversation.",
+      "body": "The church gathers in Jerusalem to settle whether Gentile believers must be circumcised to be saved. Listen to what Peter says about grace and how the leaders explain their decision in a letter.",
       "questions": "Where might God be inviting you to value grace over control?",
       "prayer": "God, teach me to trust Your grace more than my preferences.",
-      "dayIndex": 276
+      "dayIndex": 276,
+      "previousBody": "The early church wrestles honestly with difference and tradition. God’s grace becomes clearer through listening and humility. Unity grows when God’s mercy leads the conversation."
     },
     {
       "title": "Opened Hearts",
       "reference": "Acts 16",
-      "body": "God opens hearts in quiet and dramatic ways. Obedience sometimes leads into hardship before freedom comes. Intimacy grows as we trust God’s presence in every circumstance.",
+      "body": "Paul and his companions head to Macedonia after Paul sees a vision of a man asking for help. Watch how the message reaches two households in Philippi, one through a conversation by the river and the other through what happens in prison at midnight.",
       "questions": "Where do you need to trust God’s work even when the path is unclear?",
       "prayer": "Lord, help me trust You in both joy and difficulty.",
-      "dayIndex": 277
+      "dayIndex": 277,
+      "previousBody": "God opens hearts in quiet and dramatic ways. Obedience sometimes leads into hardship before freedom comes. Intimacy grows as we trust God’s presence in every circumstance."
     },
     {
       "title": "Searching Hearts",
       "reference": "Acts 17",
-      "body": "Some receive the message eagerly, others resist. God honors those who seek truth with openness. Relationship deepens as we bring honest questions to Him.",
+      "body": "Paul speaks about Jesus in Thessalonica, Berea, and Athens, and his listeners respond in very different ways. Look for what the Bereans do with what they hear and how Paul uses an altar in Athens to start a conversation about God.",
       "questions": "How do you respond when faith challenges your thinking?",
       "prayer": "God, guide me as I seek You with an open heart.",
-      "dayIndex": 278
+      "dayIndex": 278,
+      "previousBody": "Some receive the message eagerly, others resist. God honors those who seek truth with openness. Relationship deepens as we bring honest questions to Him."
     },
     {
       "title": "Staying Faithful",
