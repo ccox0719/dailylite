@@ -2340,82 +2340,92 @@
     {
       "title": "Song of Witness",
       "reference": "Deuteronomy 32",
-      "body": "Moses sings of God’s faithfulness and justice. Memory becomes worship through song. Relationship deepens through remembrance.",
+      "body": "Moses recites a song that remembers how the Lord cared for Israel in the wilderness and how the people later turned away. Listen for how the image of the Lord as their Rock runs through both His care for Israel and their rejection of Him.",
       "questions": "How does remembering God’s faithfulness shape your trust?",
       "prayer": "God, help me remember and praise You.",
-      "dayIndex": 259
+      "dayIndex": 259,
+      "previousBody": "Moses sings of God’s faithfulness and justice. Memory becomes worship through song. Relationship deepens through remembrance."
     },
     {
       "title": "Spoken Blessing",
       "reference": "Deuteronomy 33",
-      "body": "Moses blesses the people before his death. God’s care extends beyond leaders. Intimacy grows through receiving His blessing.",
+      "body": "Before he dies, Moses speaks blessings over Israel’s tribes, from Benjamin resting in safety to Joseph’s land yielding good harvests. Notice how the separate blessings come together at the end in a picture of God holding up His people.",
       "questions": "What blessings from God do you need to receive today?",
       "prayer": "Lord, help me receive Your blessing with gratitude.",
-      "dayIndex": 260
+      "dayIndex": 260,
+      "previousBody": "Moses blesses the people before his death. God’s care extends beyond leaders. Intimacy grows through receiving His blessing."
     },
     {
       "title": "Faithful Endings",
       "reference": "Deuteronomy 34",
-      "body": "Moses’ life closes under God’s care. Faithfulness is honored even when promises are fulfilled beyond us. Relationship with God outlasts endings.",
+      "body": "Moses climbs Mount Nebo, where the Lord shows him the land Israel will inherit but tells him he won’t cross into it. Watch how the chapter moves from Israel mourning Moses to following Joshua.",
       "questions": "How does Moses’ ending shape your view of faithfulness?",
       "prayer": "God, help me trust You with every season of life.",
-      "dayIndex": 261
+      "dayIndex": 261,
+      "previousBody": "Moses’ life closes under God’s care. Faithfulness is honored even when promises are fulfilled beyond us. Relationship with God outlasts endings."
     },
     {
       "title": "Waiting Together",
       "reference": "Acts 1",
-      "body": "The disciples wait together for God’s promise. Trust grows in shared expectation. Intimacy forms through patient dependence.",
+      "body": "Before Jesus is taken up into heaven, He tells His apostles to wait in Jerusalem for the Holy Spirit. Listen for where He says they’ll be His witnesses, then notice what they do together when they return to the city.",
       "questions": "Where is God inviting you to wait with trust?",
       "prayer": "Lord, teach me to wait faithfully for Your work.",
-      "dayIndex": 262
+      "dayIndex": 262,
+      "previousBody": "The disciples wait together for God’s promise. Trust grows in shared expectation. Intimacy forms through patient dependence."
     },
     {
       "title": "Spirit Poured Out",
       "reference": "Acts 2",
-      "body": "God’s Spirit fills ordinary people with extraordinary life. Presence becomes personal and powerful. Intimacy with God deepens through His Spirit.",
+      "body": "On Pentecost, the Holy Spirit fills the believers, and people from many places hear them speak in their own languages. Listen to how Peter explains what they’re hearing and what the crowd asks when he finishes.",
       "questions": "How does knowing God’s Spirit dwells in you shape your faith?",
       "prayer": "God, thank You for the gift of Your Spirit within me.",
-      "dayIndex": 263
+      "dayIndex": 263,
+      "previousBody": "God’s Spirit fills ordinary people with extraordinary life. Presence becomes personal and powerful. Intimacy with God deepens through His Spirit."
     },
     {
       "title": "Healing Presence",
       "reference": "Acts 3",
-      "body": "God’s power meets human need through faith. Healing draws attention to God’s nearness. Relationship grows through trust in His work.",
+      "body": "At the temple gate called Beautiful, a man who has never been able to walk asks Peter and John for money. Watch what Peter offers him and who Peter says made the man well when the crowd gathers.",
       "questions": "Where do you long to experience God’s healing presence?",
       "prayer": "Lord, meet me with Your healing and grace.",
-      "dayIndex": 264
+      "dayIndex": 264,
+      "previousBody": "God’s power meets human need through faith. Healing draws attention to God’s nearness. Relationship grows through trust in His work."
     },
     {
       "title": "Bold Trust",
       "reference": "Acts 4",
-      "body": "The believers speak boldly despite opposition. Courage flows from closeness with God. Intimacy strengthens witness.",
+      "body": "Peter and John are arrested after speaking about the resurrection, and the council asks by what power the man at the temple was healed. After the council tells them to stop speaking about Jesus, notice what the believers ask God to give them.",
       "questions": "What helps you remain faithful when pressure rises?",
       "prayer": "God, give me courage rooted in trust in You.",
-      "dayIndex": 265
+      "dayIndex": 265,
+      "previousBody": "The believers speak boldly despite opposition. Courage flows from closeness with God. Intimacy strengthens witness."
     },
     {
       "title": "Shared Life",
       "reference": "Acts 5",
-      "body": "The early church lives with honesty and devotion. God’s presence invites sincerity. Relationship with Him shapes community.",
+      "body": "Ananias and Sapphira sell property and are confronted about what they claim to have received for it. Listen to Peter’s distinction between being free to decide what to give and lying about what they gave.",
       "questions": "How does honesty before God shape your relationships?",
       "prayer": "Lord, form truth and devotion in my heart.",
-      "dayIndex": 266
+      "dayIndex": 266,
+      "previousBody": "The early church lives with honesty and devotion. God’s presence invites sincerity. Relationship with Him shapes community."
     },
     {
       "title": "Serving Faithfully",
       "reference": "Acts 6",
-      "body": "God values humble service within His community. Faithfulness in small roles matters deeply. Intimacy grows through willing service.",
+      "body": "As the church grows in Jerusalem, Greek-speaking Jewish believers say their widows are being overlooked in the daily food distribution. Notice what the apostles ask the community to look for in the seven people chosen to take care of it.",
       "questions": "Where is God inviting you to serve faithfully?",
       "prayer": "God, help me serve with humility and joy.",
-      "dayIndex": 267
+      "dayIndex": 267,
+      "previousBody": "God values humble service within His community. Faithfulness in small roles matters deeply. Intimacy grows through willing service."
     },
     {
       "title": "Faith Remembered",
       "reference": "Acts 7",
-      "body": "Stephen recounts God’s faithfulness across generations. Memory becomes testimony. Relationship with God sustains courage.",
+      "body": "When the high priest asks Stephen about the charges against him, Stephen answers by going back to Abraham and telling Israel’s story. Notice what he says his hearers have in common with their ancestors and what he prays when they turn on him.",
       "questions": "How does remembering God’s work strengthen your faith?",
       "prayer": "Lord, help me trust You even in hard moments.",
-      "dayIndex": 268
+      "dayIndex": 268,
+      "previousBody": "Stephen recounts God’s faithfulness across generations. Memory becomes testimony. Relationship with God sustains courage."
     },
     {
       "title": "Scattered Faith",
