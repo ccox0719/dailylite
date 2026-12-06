@@ -3333,84 +3333,94 @@
     {
       "title": "Faithful Friendship",
       "reference": "1 Samuel 20",
-      "body": "Jonathan’s loyalty reflects covenant love rooted in faith. True friendship strengthens trust in God. God often uses relationships to sustain us.",
+      "body": "David fears Saul still wants him dead, but Jonathan finds it hard to believe. Watch how Jonathan goes from doubting the danger to putting himself at risk to keep his promise.",
       "questions": "Who has God placed in your life to strengthen your faith?",
       "prayer": "God, thank You for relationships that reflect Your faithfulness.",
-      "dayIndex": 368
+      "dayIndex": 368,
+      "previousBody": "Jonathan’s loyalty reflects covenant love rooted in faith. True friendship strengthens trust in God. God often uses relationships to sustain us."
     },
     {
       "title": "Daily Dependence",
       "reference": "1 Samuel 21",
-      "body": "David relies on God for daily provision while on the run. Need exposes dependence and trust. God meets us even in imperfect circumstances.",
+      "body": "On the run from Saul, David stops at Nob and asks a priest if he has any bread. Notice what the priest has on hand and how quickly David faces another danger when he reaches Gath.",
       "questions": "Where are you learning to depend on God day by day?",
       "prayer": "Lord, meet me in my need and teach me reliance on You.",
-      "dayIndex": 369
+      "dayIndex": 369,
+      "previousBody": "David relies on God for daily provision while on the run. Need exposes dependence and trust. God meets us even in imperfect circumstances."
     },
     {
       "title": "Refuge in God",
       "reference": "1 Samuel 22",
-      "body": "David gathers the distressed and finds refuge in God. God’s care extends even in hardship. Intimacy deepens when we seek Him as shelter.",
+      "body": "David takes shelter in the cave of Adullam, and people in trouble begin to gather around him. Notice what David offers Abiathar at the end of the chapter, even though he is still in danger himself.",
       "questions": "What does seeking refuge in God look like for you right now?",
       "prayer": "God, be my refuge in times of distress.",
-      "dayIndex": 370
+      "dayIndex": 370,
+      "previousBody": "David gathers the distressed and finds refuge in God. God’s care extends even in hardship. Intimacy deepens when we seek Him as shelter."
     },
     {
       "title": "Strengthened Hearts",
       "reference": "1 Samuel 23",
-      "body": "God strengthens David through guidance and reassurance. Even pursued, he is not abandoned. Trust grows through God’s steady presence.",
+      "body": "David asks God whether to help Keilah even though his own men are afraid. Later, when David himself is in danger, listen to what Jonathan says to help him trust God.",
       "questions": "How has God strengthened you during difficult seasons?",
       "prayer": "Lord, thank You for Your steady guidance.",
-      "dayIndex": 371
+      "dayIndex": 371,
+      "previousBody": "God strengthens David through guidance and reassurance. Even pursued, he is not abandoned. Trust grows through God’s steady presence."
     },
     {
       "title": "Mercy Chosen",
       "reference": "1 Samuel 24",
-      "body": "David chooses mercy over revenge. Trust in God’s justice frees the heart from retaliation. Intimacy grows through restraint and trust.",
+      "body": "Saul walks into the very cave where David and his men are hiding. Listen to how differently David and his men understand the opportunity in front of them.",
       "questions": "Where might God be calling you to choose mercy over retaliation?",
       "prayer": "God, help me trust Your justice instead of my own.",
       "dayIndex": 372,
-      "date": "2026-11-13"
+      "date": "2026-11-13",
+      "previousBody": "David chooses mercy over revenge. Trust in God’s justice frees the heart from retaliation. Intimacy grows through restraint and trust."
     },
     {
       "title": "Wise Counsel",
       "reference": "1 Samuel 25",
-      "body": "Abigail’s wisdom prevents destruction and reveals God’s intervention. God often uses humility to redirect hearts. Trust grows through listening.",
+      "body": "When Nabal refuses to share his provisions, David sets out to take revenge. Listen for how Abigail uses what God has promised David to help him reconsider what he's about to do.",
       "questions": "How open are you to God’s correction through others?",
       "prayer": "Lord, help me receive wisdom with humility.",
-      "dayIndex": 373
+      "dayIndex": 373,
+      "previousBody": "Abigail’s wisdom prevents destruction and reveals God’s intervention. God often uses humility to redirect hearts. Trust grows through listening."
     },
     {
       "title": "Quiet Integrity",
       "reference": "1 Samuel 26",
-      "body": "David again spares Saul, choosing integrity over opportunity. Trust in God shapes consistent character. Intimacy deepens through faithful restraint.",
+      "body": "Saul is pursuing David again, and Abishai sees his chance when they find Saul asleep. Listen to why David refuses to let him act and who David trusts with the outcome.",
       "questions": "What choices reveal your trust in God’s timing?",
       "prayer": "God, help me walk with integrity and patience.",
-      "dayIndex": 374
+      "dayIndex": 374,
+      "previousBody": "David again spares Saul, choosing integrity over opportunity. Trust in God shapes consistent character. Intimacy deepens through faithful restraint."
     },
     {
       "title": "Living Between Promises",
       "reference": "1 Samuel 27",
-      "body": "David seeks safety among enemies, revealing tension between faith and fear. God remains present even in mixed motives. Intimacy grows through honest dependence.",
+      "body": "Convinced Saul will eventually catch him, David leaves Israel and settles in Philistine territory. Pay attention to what David tells King Achish about his raids and what Achish comes to believe.",
       "questions": "Where do fear and faith intersect in your life right now?",
       "prayer": "Lord, meet me where fear clouds my trust.",
-      "dayIndex": 375
+      "dayIndex": 375,
+      "previousBody": "David seeks safety among enemies, revealing tension between faith and fear. God remains present even in mixed motives. Intimacy grows through honest dependence."
     },
     {
       "title": "Seeking Wrong Paths",
       "reference": "1 Samuel 28",
-      "body": "Saul turns away from God’s guidance in desperation. Distance grows when trust erodes. God invites us back through humility.",
+      "body": "With the Philistine army gathering and no answer from God, Saul seeks out a medium at Endor. Notice whether he hears a new answer or is brought back to what God has already said.",
       "questions": "What signs reveal when you are drifting from trust in God?",
       "prayer": "God, draw me back when I lose my way.",
-      "dayIndex": 376
+      "dayIndex": 376,
+      "previousBody": "Saul turns away from God’s guidance in desperation. Distance grows when trust erodes. God invites us back through humility."
     },
     {
       "title": "God’s Restraint",
       "reference": "1 Samuel 29",
-      "body": "God protects David from compromising situations. Even unseen, God directs paths. Trust deepens when we recognize His quiet guidance.",
+      "body": "David and his men march with Achish as the Philistines prepare to fight Israel. Notice why the other commanders send David back and what that decision keeps him from having to face.",
       "questions": "How might God be protecting you without your awareness?",
       "prayer": "Lord, thank You for guiding my steps.",
       "dayIndex": 377,
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "previousBody": "God protects David from compromising situations. Even unseen, God directs paths. Trust deepens when we recognize His quiet guidance."
     },
     {
       "title": "Restoration After Loss",
