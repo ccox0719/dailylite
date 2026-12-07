@@ -939,15 +939,34 @@ function renderMeditation(plan, entry) {
   const phrase = week.phrases[phraseIndex];
 
   const part = document.getElementById("meditationPart");
-  part.textContent = `Part ${phraseIndex + 1} of ${phraseCount}`;
-  part.hidden = phraseCount < 2;
+  const heading = document.getElementById("meditationQuote");
+  const staticQuote = document.getElementById("meditationQuoteStatic");
+  const toggle = document.getElementById("meditationQuoteToggle");
+  const quoteText = document.getElementById("meditationQuoteText");
+  const hint = document.getElementById("meditationQuoteHint");
+  const fullQuote = week.phrases.map(item => item.quote).join(" ");
+  const canToggle = phraseCount > 1 && fullQuote !== phrase.quote;
+  let expanded = false;
 
-  const quoteEl = document.getElementById("meditationQuote");
-  quoteEl.textContent = phrase.quote;
-  // Size the phrase by length: short phrases stay large, long ones step down.
-  const quoteLength = phrase.quote.length;
-  quoteEl.classList.toggle("is-medium", quoteLength > 40 && quoteLength <= 80);
-  quoteEl.classList.toggle("is-long", quoteLength > 80);
+  function showQuote() {
+    const quote = expanded ? fullQuote : phrase.quote;
+    (canToggle ? quoteText : staticQuote).textContent = quote;
+    toggle.setAttribute("aria-expanded", String(expanded));
+    hint.textContent = expanded ? "Tap verse for today’s phrase" : "Tap verse for the full verse";
+    part.textContent = expanded ? "Full verse" : `Part ${phraseIndex + 1} of ${phraseCount}`;
+    part.hidden = phraseCount < 2;
+    heading.classList.toggle("is-medium", quote.length > 40 && quote.length <= 80);
+    heading.classList.toggle("is-long", quote.length > 80);
+  }
+
+  staticQuote.hidden = canToggle;
+  toggle.hidden = !canToggle;
+  hint.hidden = !canToggle;
+  toggle.onclick = canToggle ? () => {
+    expanded = !expanded;
+    showQuote();
+  } : null;
+  showQuote();
 
   // The walk's own question and prayer stay with the phrase. Reflect and Pray
   // below Scripture keep the day's prompts, which match the chapter.

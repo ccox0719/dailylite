@@ -542,21 +542,46 @@ button {
 }
 
 /* Quote marks sit inline (not hanging) so centered lines stay balanced */
-.meditation h1::before {
+.meditation-quote-text::before {
   content: "“";
   color: var(--accent);
   margin-right: 0.04em;
 }
 
-.meditation h1::after {
+.meditation-quote-text::after {
   content: "”";
   color: var(--accent);
   margin-left: 0.02em;
 }
 
-.meditation h1:empty::before,
-.meditation h1:empty::after {
+.meditation-quote-text:empty::before,
+.meditation-quote-text:empty::after {
   content: none;
+}
+
+#meditationQuoteToggle {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-wrap: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#meditationQuoteToggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
+.meditation-quote-hint {
+  color: var(--muted);
+  font: 500 12px var(--font-ui);
+  margin: -6px 0 18px;
+  text-align: center;
 }
 
 .meditation summary {
