@@ -751,6 +751,14 @@ button {
   margin-bottom: 4px;
 }
 
+.menu-section.other-apps {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  gap: 6px;
+}
+
 .menu-label {
   display: block;
   font-family: var(--font-head);
