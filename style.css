@@ -1475,14 +1475,15 @@ body.dark-mode .install-banner-go {
 
 /* ===========================================================
    Listen: chapter audio (BSB narration)
+   One quiet row of controls; the progress line appears once playing.
    =========================================================== */
 .listen-bar {
   max-width: var(--measure);
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px 12px;
-  margin: 0 auto 22px;
+  gap: 6px 4px;
+  margin: 0 auto 26px;
   font-family: var(--font-ui);
 }
 
@@ -1492,72 +1493,116 @@ body.dark-mode .install-banner-go {
 
 .listen-bar button {
   font: inherit;
-  border: 1px solid var(--rule-strong);
+  border: 0;
   background: transparent;
-  color: var(--text);
-  border-radius: 999px;
+  color: var(--muted);
   min-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .listen-toggle {
-  padding: 0 18px 0 14px;
+  padding: 0 16px 0 12px;
+  border: 1px solid var(--accent) !important;
+  border-radius: 999px;
+  color: var(--accent) !important;
   font-size: 15px;
   font-weight: 500;
-  border-color: var(--accent) !important;
-  color: var(--accent) !important;
+  min-height: 40px !important;
 }
 
 .listen-toggle i {
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .listen-bar.playing .listen-toggle {
-  background: var(--accent-soft) !important;
-}
-
-.listen-back,
-.listen-voice {
-  padding: 0 12px;
-  font-size: 13px;
-  color: var(--muted) !important;
-}
-
-.listen-back i {
-  font-size: 16px;
-}
-
-.listen-track {
-  flex: 1 1 140px;
-  display: none;
-  align-items: center;
-  gap: 10px;
-  min-width: 140px;
-}
-
-.listen-bar.started .listen-track {
-  display: flex;
+  background: var(--accent-soft);
 }
 
 .listen-back {
   display: none !important;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+.listen-back i {
+  font-size: 17px;
 }
 
 .listen-bar.started .listen-back {
   display: inline-flex !important;
 }
 
+.listen-voice {
+  margin-left: auto;
+  padding: 0 2px 0 8px;
+  font-size: 14px;
+}
+
+.listen-voice i {
+  font-size: 15px;
+}
+
+.listen-voice[hidden] {
+  display: none !important;
+}
+
+.listen-track {
+  order: 5;
+  flex: 1 1 100%;
+  display: none;
+  align-items: center;
+  gap: 12px;
+}
+
+.listen-bar.started .listen-track {
+  display: flex;
+}
+
 .listen-track input[type="range"] {
   flex: 1;
-  accent-color: var(--accent);
   min-width: 0;
+  height: 18px;
+  margin: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.listen-track input[type="range"]::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--rule-strong);
+  border-radius: 2px;
+}
+
+.listen-track input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 0;
+}
+
+.listen-track input[type="range"]::-moz-range-track {
+  height: 2px;
+  background: var(--rule-strong);
+}
+
+.listen-track input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 0;
 }
 
 .listen-time {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
