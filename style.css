@@ -1725,3 +1725,40 @@ body.dark-mode .install-banner-go {
   .walk-detail { animation: none; }
   .walk-strip-kicker i { transition: none; }
 }
+
+/* ===========================================================
+   The day's intro is a note about Scripture, not Scripture:
+   set in the sans UI face, softer, under a small label.
+   Serif = the Word · italic = prayer · sans = the guide's notes.
+   =========================================================== */
+.reading-note-label {
+  max-width: var(--measure);
+  margin: 24px 0 2px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.reading-note-label:has(+ .reading-body:empty),
+.reading-note-label:has(+ .reading-body[hidden]) {
+  display: none;
+}
+
+.reading-body {
+  font-family: var(--font-ui);
+  font-size: calc(var(--devotional-font-size) + 1px);
+  line-height: 1.6;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+body.dark-mode .reading-body {
+  color: color-mix(in srgb, var(--text) 78%, var(--muted));
+}
+
+.meditation:not([hidden]) ~ .reading-note-label + .reading-body {
+  margin-top: 0;
+}
