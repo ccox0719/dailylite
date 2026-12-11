@@ -1637,3 +1637,91 @@ body.dark-mode .install-banner-go {
 .reading-prayer .section-label {
   margin-top: 40px;
 }
+
+/* ===========================================================
+   This week's walk: folded to one line so the reading leads
+   =========================================================== */
+.meditation:not(.is-open) {
+  padding: 14px 0 16px;
+}
+
+.walk-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.walk-strip-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.walk-strip-kicker i {
+  font-size: 11px;
+  transition: transform 0.25s ease;
+}
+
+.meditation.is-open .walk-strip-kicker i {
+  transform: rotate(180deg);
+}
+
+.walk-strip-phrase {
+  max-width: 22em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  font-family: var(--font-walk);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 21px;
+  line-height: 1.25;
+  text-wrap: balance;
+  color: var(--text);
+}
+
+.meditation.is-open .walk-strip-phrase {
+  display: none;
+}
+
+/* When open, the strip is the heading, so the inner kicker steps aside */
+.meditation.is-open .meditation-kicker {
+  display: none;
+}
+
+.walk-detail[hidden] {
+  display: none;
+}
+
+.walk-detail {
+  animation: walk-open 0.3s ease;
+}
+
+@keyframes walk-open {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walk-detail { animation: none; }
+  .walk-strip-kicker i { transition: none; }
+}

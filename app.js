@@ -910,6 +910,35 @@ function renderBodyText(rawText) {
   container.textContent = rawText || "";
 }
 
+let walkOpen = false;
+
+function readWalkSeen(start) {
+  try {
+    return localStorage.getItem(`dailylite_walk_seen_${start}`) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function markWalkSeen(start) {
+  try {
+    localStorage.setItem(`dailylite_walk_seen_${start}`, "1");
+  } catch {
+    // Private browsing: it folds for this visit only.
+  }
+}
+
+function applyWalkOpen() {
+  const panel = document.getElementById("meditation");
+  const strip = document.getElementById("walkStrip");
+  const detail = document.getElementById("walkDetail");
+  if (!panel || !strip || !detail) return;
+  panel.classList.toggle("is-open", walkOpen);
+  strip.setAttribute("aria-expanded", String(walkOpen));
+  strip.setAttribute("aria-label", walkOpen ? "Fold this week’s walk" : "Open this week’s walk");
+  detail.hidden = !walkOpen;
+}
+
 function renderMeditation(plan, entry) {
   const panel = document.getElementById("meditation");
   const day = entry?.dayIndex;
@@ -929,10 +958,6 @@ function renderMeditation(plan, entry) {
     return;
   }
 
-  if (shownMeditationWeek !== start) {
-    shownMeditationWeek = start;
-    contextPanel.open = false;
-  }
 
   document.getElementById("meditationTitle").textContent = week.title;
   document.getElementById("meditationReference").textContent = week.reference;
@@ -948,6 +973,21 @@ function renderMeditation(plan, entry) {
   const dayOfWeek = Math.min(Math.max(day - start, 0), 6);
   const phraseIndex = Math.min(phraseCount - 1, Math.floor((dayOfWeek * phraseCount) / 7));
   const phrase = week.phrases[phraseIndex];
+
+  // The walk stays folded to one line so the day's reading leads. It opens by
+  // itself on the first day of a new week, until it is folded away.
+  if (shownMeditationWeek !== start) {
+    shownMeditationWeek = start;
+    contextPanel.open = false;
+    walkOpen = dayOfWeek === 0 && !readWalkSeen(start);
+  }
+  document.getElementById("walkStripPhrase").textContent = `“${phrase.quote}”`;
+  document.getElementById("walkStrip").onclick = () => {
+    walkOpen = !walkOpen;
+    if (!walkOpen) markWalkSeen(start);
+    applyWalkOpen();
+  };
+  applyWalkOpen();
 
   const part = document.getElementById("meditationPart");
   const heading = document.getElementById("meditationQuote");

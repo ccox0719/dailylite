@@ -146,7 +146,12 @@
 
       </header>
 
-      <section class="meditation" id="meditation" aria-labelledby="meditationQuote" hidden>
+      <section class="meditation" id="meditation" aria-labelledby="walkStrip" hidden>
+        <button type="button" class="walk-strip" id="walkStrip" aria-expanded="false" aria-controls="walkDetail">
+          <span class="walk-strip-kicker">This week’s walk <i class="bi bi-chevron-down" aria-hidden="true"></i></span>
+          <span class="walk-strip-phrase" id="walkStripPhrase"></span>
+        </button>
+        <div class="walk-detail" id="walkDetail" hidden>
         <div class="meditation-heading">
           <span class="meditation-kicker">This week’s walk</span>
           <span class="meditation-source">
@@ -178,6 +183,7 @@
           <p>Repeat a phrase whenever you like. On the weekend, return to the words that stayed with you. If you miss a walk, pick up wherever you want.</p>
           <p><small>Scripture quotations marked CSB have been taken from the Christian Standard Bible®, Copyright © 2017 by Holman Bible Publishers. Used by permission. Christian Standard Bible® and CSB® are federally registered trademarks of Holman Bible Publishers.</small></p>
         </details>
+        </div>
       </section>
 
       <div class="reading-title-row" id="readingTitleRow">
