@@ -935,7 +935,7 @@ function renderMeditation(plan, entry) {
   }
 
   document.getElementById("meditationTitle").textContent = week.title;
-  document.getElementById("meditationReference").textContent = `${week.reference} (CSB)`;
+  document.getElementById("meditationReference").textContent = week.reference;
   document.getElementById("meditationConnection").textContent = week.studyConnection;
   const verseContext = document.getElementById("meditationVerseContext");
   verseContext.textContent = week.verseContext || "";

@@ -482,22 +482,26 @@ button {
   gap: 10px;
   font-family: var(--font-head);
   font-style: italic;
-  font-size: 15px;
+  font-size: 16px;
   color: var(--muted);
 }
 
-.meditation-part {
+/* Translation as a quiet small-caps tag after the reference */
+.meditation-version {
   font-style: normal;
   font-family: var(--font-ui);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--faint);
+  transform: translateY(-1px);
 }
 
-.meditation-part::before {
+.meditation-version::before {
   content: "·";
-  color: var(--faint);
   margin-right: 10px;
+  letter-spacing: 0;
+  color: var(--faint);
 }
 
 .meditation h1 {
@@ -561,11 +565,36 @@ button {
   border-radius: 4px;
 }
 
-.meditation-quote-hint {
+/* One small line under the phrase: where you are in the verse, and the tap hint */
+.meditation-quote-meta {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin: -4px 0 30px;
+  font-family: var(--font-ui);
+  font-size: 12px;
   color: var(--muted);
-  font: 500 12px var(--font-ui);
-  margin: -6px 0 18px;
-  text-align: center;
+}
+
+.meditation-quote-meta:not(:has(> :not([hidden]))) {
+  display: none;
+}
+
+.meditation-part {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.meditation-part:not([hidden]) + .meditation-quote-hint:not([hidden])::before {
+  content: "·";
+  margin: 0 8px;
+  color: var(--faint);
+}
+
+.meditation-quote-hint {
+  font-weight: 500;
 }
 
 .meditation summary {
