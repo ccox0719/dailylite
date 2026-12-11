@@ -356,8 +356,8 @@ button {
 }
 
 /* Hide the Scripture label whenever the passage is not showing */
-.scripture-label:has(+ .reading-bsb:not(.show)),
-.scripture-label:has(+ .reading-bsb[hidden]) {
+.scripture-label:has(~ .reading-bsb:not(.show)),
+.scripture-label:has(~ .reading-bsb[hidden]) {
   display: none;
 }
 
@@ -1471,4 +1471,99 @@ body.dark-mode .install-banner-go {
 
 .meditation:not([hidden]) ~ .reading-body {
   margin-top: 18px;
+}
+
+/* ===========================================================
+   Listen: chapter audio (BSB narration)
+   =========================================================== */
+.listen-bar {
+  max-width: var(--measure);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin: 0 auto 22px;
+  font-family: var(--font-ui);
+}
+
+.listen-bar[hidden] {
+  display: none;
+}
+
+.listen-bar button {
+  font: inherit;
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  color: var(--text);
+  border-radius: 999px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.listen-toggle {
+  padding: 0 18px 0 14px;
+  font-size: 15px;
+  font-weight: 500;
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+
+.listen-toggle i {
+  font-size: 20px;
+}
+
+.listen-bar.playing .listen-toggle {
+  background: var(--accent-soft) !important;
+}
+
+.listen-back,
+.listen-voice {
+  padding: 0 12px;
+  font-size: 13px;
+  color: var(--muted) !important;
+}
+
+.listen-back i {
+  font-size: 16px;
+}
+
+.listen-track {
+  flex: 1 1 140px;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  min-width: 140px;
+}
+
+.listen-bar.started .listen-track {
+  display: flex;
+}
+
+.listen-back {
+  display: none !important;
+}
+
+.listen-bar.started .listen-back {
+  display: inline-flex !important;
+}
+
+.listen-track input[type="range"] {
+  flex: 1;
+  accent-color: var(--accent);
+  min-width: 0;
+}
+
+.listen-time {
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.listen-bar.unavailable .listen-toggle {
+  border-color: var(--rule-strong) !important;
+  color: var(--muted) !important;
 }

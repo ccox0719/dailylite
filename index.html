@@ -188,6 +188,23 @@
         <i class="bi bi-book" aria-hidden="true"></i>
         <span>Scripture<span id="scriptureReference"></span></span>
       </div>
+      <div class="listen-bar" id="listenBar" hidden>
+        <button type="button" class="listen-toggle" id="listenToggle" aria-label="Listen to this chapter">
+          <i class="bi bi-play-fill" aria-hidden="true"></i>
+          <span id="listenLabel">Listen</span>
+        </button>
+        <div class="listen-track">
+          <input type="range" id="listenSeek" min="0" max="0" step="1" value="0" aria-label="Position in chapter" />
+          <span class="listen-time" id="listenTime">0:00</span>
+        </div>
+        <button type="button" class="listen-back" id="listenBack" aria-label="Back 15 seconds">
+          <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span>15</span>
+        </button>
+        <button type="button" class="listen-voice" id="listenVoice" aria-label="Change narrator">
+          <i class="bi bi-person" aria-hidden="true"></i><span id="listenVoiceName"></span>
+        </button>
+      </div>
+      <audio id="listenAudio" preload="none"></audio>
       <section class="reading-bsb" id="readingBsb" aria-labelledby="scriptureHeading" hidden></section>
 
       <section class="reading-extra reading-questions" aria-label="Reflect">

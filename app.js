@@ -841,7 +841,12 @@ function callBsbApi(reference) {
       const html = formatVersesHtml(chapterInfo);
       if (!html) return null;
       const chapterNumber = data?.chapter?.number || parsed.chapter;
-      const payload = { html, heading: chapterInfo.heading, chapter: chapterNumber };
+      const payload = {
+        html,
+        heading: chapterInfo.heading,
+        chapter: chapterNumber,
+        audio: data?.thisChapterAudioLinks || null
+      };
       bsbCache.set(normalized, payload);
       return payload;
     })
@@ -852,6 +857,7 @@ function callBsbApi(reference) {
 }
 
 function hideBsbSection() {
+  setupListen(null, "");
   const section = document.getElementById("readingBsb");
   if (!section) return;
   section.textContent = "";
@@ -859,10 +865,11 @@ function hideBsbSection() {
   section.hidden = true;
 }
 
-function showBsbText(payload) {
+function showBsbText(payload, reference = "") {
   const section = document.getElementById("readingBsb");
   if (!section) return;
   if (!payload?.html) {
+    setupListen(null, "");
     section.classList.remove("show");
     section.hidden = true;
     section.textContent = "";
@@ -871,6 +878,7 @@ function showBsbText(payload) {
   section.innerHTML = payload.html;
   section.classList.add("show");
   section.hidden = false;
+  setupListen(payload, reference || lastBsbRequest || "");
 }
 
 function renderBsbText(reference) {
@@ -880,14 +888,14 @@ function renderBsbText(reference) {
   }
   const normalized = reference.trim();
   if (normalized === lastBsbRequest && bsbCache.has(normalized)) {
-    showBsbText(bsbCache.get(normalized));
+    showBsbText(bsbCache.get(normalized), normalized);
     return;
   }
 
   const performRemote = () => {
     callBsbApi(normalized).then(text => {
       if (reference.trim() !== lastBsbRequest) return;
-      showBsbText(text);
+      showBsbText(text, normalized);
     });
   };
   performRemote();
@@ -1164,6 +1172,7 @@ const bsbCache = new Map();
 let lastBsbRequest = null;
 
 async function init() {
+  initListen();
   const [defaultPlan, meditations] = await Promise.all([
     loadDefaultPlan(),
     loadBundledJson("meditations.json")
@@ -1830,6 +1839,251 @@ function updateProgressDisplay(index, total) {
   label.textContent = `Day ${index + 1} of ${total}`;
   const pct = Math.min(100, ((index + 1) / total) * 100);
   bar.style.width = `${pct}%`;
+}
+
+
+// ----- Listen: chapter audio ------------------------------------------
+// The Free Use Bible API returns public-domain BSB narration with each chapter
+// (thisChapterAudioLinks). This plays it, with lock-screen and car controls.
+
+const NARRATORS = { hays: "Barry Hays", souer: "Bob Souer", david: "David" };
+const NARRATOR_STORAGE_KEY = "dailylite_narrator";
+const listenState = { links: null, reference: "", narrator: null, loading: false, failed: false };
+
+function narratorOrder(links) {
+  if (!links) return [];
+  const keys = Object.keys(links).filter(key => typeof links[key] === "string" && links[key]);
+  const known = Object.keys(NARRATORS).filter(key => keys.includes(key));
+  return [...known, ...keys.filter(key => !known.includes(key))];
+}
+
+function narratorName(key) {
+  if (!key) return "";
+  return NARRATORS[key] || key.charAt(0).toUpperCase() + key.slice(1);
+}
+
+function savedNarrator() {
+  try {
+    return localStorage.getItem(NARRATOR_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function pickNarrator(links) {
+  const order = narratorOrder(links);
+  const saved = savedNarrator();
+  return order.includes(saved) ? saved : order[0] || null;
+}
+
+function formatClock(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) seconds = 0;
+  const minutes = Math.floor(seconds / 60);
+  const rest = Math.floor(seconds % 60);
+  return `${minutes}:${String(rest).padStart(2, "0")}`;
+}
+
+function listenElements() {
+  return {
+    bar: document.getElementById("listenBar"),
+    audio: document.getElementById("listenAudio"),
+    toggle: document.getElementById("listenToggle"),
+    label: document.getElementById("listenLabel"),
+    seek: document.getElementById("listenSeek"),
+    time: document.getElementById("listenTime"),
+    voice: document.getElementById("listenVoice"),
+    voiceName: document.getElementById("listenVoiceName")
+  };
+}
+
+function resetAudio(audio) {
+  audio.pause();
+  audio.removeAttribute("src");
+  audio.load();
+}
+
+// Called whenever the Scripture section shows a passage (or hides).
+function setupListen(payload, reference) {
+  const { bar, audio } = listenElements();
+  if (!bar || !audio) return;
+  const links = narratorOrder(payload?.audio).length ? payload.audio : null;
+  if (links === listenState.links && reference === listenState.reference) return;
+
+  resetAudio(audio);
+  listenState.links = links;
+  listenState.reference = reference;
+  listenState.narrator = pickNarrator(links);
+  listenState.loading = false;
+  listenState.failed = false;
+  bar.hidden = !links;
+  bar.classList.remove("started", "playing", "unavailable");
+  updateListenUi();
+}
+
+function updateListenUi() {
+  const { bar, audio, toggle, label, seek, time, voice, voiceName } = listenElements();
+  if (!bar || !audio) return;
+  const playing = !audio.paused && !audio.ended;
+  const started = Boolean(audio.getAttribute("src"));
+  bar.classList.toggle("playing", playing);
+  bar.classList.toggle("started", started && !listenState.failed);
+  bar.classList.toggle("unavailable", listenState.failed);
+
+  const icon = toggle?.querySelector("i");
+  if (icon) icon.className = playing ? "bi bi-pause-fill" : "bi bi-play-fill";
+  if (label) {
+    label.textContent = listenState.failed
+      ? "Audio unavailable"
+      : listenState.loading && playing
+        ? "Loading…"
+        : playing
+          ? "Pause"
+          : started && audio.currentTime > 0
+            ? "Resume"
+            : "Listen";
+  }
+  toggle?.setAttribute("aria-label", playing ? "Pause" : "Listen to this chapter");
+
+  const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+  if (seek) {
+    seek.max = String(Math.floor(duration));
+    if (!seek.matches(":active")) seek.value = String(Math.floor(audio.currentTime || 0));
+  }
+  if (time) time.textContent = duration ? `${formatClock(audio.currentTime)} / ${formatClock(duration)}` : formatClock(audio.currentTime);
+
+  const order = narratorOrder(listenState.links);
+  if (voice) voice.hidden = order.length < 2;
+  if (voiceName) voiceName.textContent = narratorName(listenState.narrator);
+}
+
+function updateMediaSession() {
+  if (!("mediaSession" in navigator) || !listenState.links) return;
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: listenState.reference || "Today’s reading",
+      artist: `Read by ${narratorName(listenState.narrator)}`,
+      album: "Daily Lite · Berean Standard Bible",
+      artwork: [
+        { src: "./icon-192.png", sizes: "192x192", type: "image/png" },
+        { src: "./daily-light-512.png", sizes: "512x512", type: "image/png" }
+      ]
+    });
+  } catch {
+    // Some browsers don't support MediaMetadata; playback still works.
+  }
+}
+
+function startListening() {
+  const { audio } = listenElements();
+  if (!audio || !listenState.links || !listenState.narrator) return;
+  const src = listenState.links[listenState.narrator];
+  if (audio.getAttribute("src") !== src) {
+    audio.src = src;
+  }
+  listenState.failed = false;
+  listenState.loading = true;
+  updateMediaSession();
+  const attempt = audio.play();
+  if (attempt?.catch) {
+    attempt.catch(err => {
+      if (err?.name === "AbortError") return;
+      listenState.loading = false;
+      updateListenUi();
+    });
+  }
+  updateListenUi();
+}
+
+function toggleListening() {
+  const { audio } = listenElements();
+  if (!audio) return;
+  if (!audio.paused && !audio.ended) {
+    audio.pause();
+  } else {
+    startListening();
+  }
+}
+
+function skipListening(seconds) {
+  const { audio } = listenElements();
+  if (!audio || !audio.getAttribute("src")) return;
+  const duration = Number.isFinite(audio.duration) ? audio.duration : Infinity;
+  audio.currentTime = Math.min(duration, Math.max(0, audio.currentTime + seconds));
+  updateListenUi();
+}
+
+function cycleNarrator() {
+  const { audio } = listenElements();
+  const order = narratorOrder(listenState.links);
+  if (!audio || order.length < 2) return;
+  const next = order[(order.indexOf(listenState.narrator) + 1) % order.length];
+  const wasPlaying = !audio.paused && !audio.ended;
+  listenState.narrator = next;
+  try {
+    localStorage.setItem(NARRATOR_STORAGE_KEY, next);
+  } catch {
+    // Private browsing: the choice lasts for this visit only.
+  }
+  resetAudio(audio);
+  if (wasPlaying) startListening();
+  updateListenUi();
+  showToast(`Narrator: ${narratorName(next)}`);
+}
+
+function initListen() {
+  const { audio, toggle, seek, voice } = listenElements();
+  if (!audio || !toggle) return;
+  toggle.addEventListener("click", toggleListening);
+  document.getElementById("listenBack")?.addEventListener("click", () => skipListening(-15));
+  voice?.addEventListener("click", cycleNarrator);
+  seek?.addEventListener("input", () => {
+    audio.currentTime = Number(seek.value) || 0;
+    updateListenUi();
+  });
+
+  ["play", "pause", "timeupdate", "loadedmetadata", "durationchange", "ended", "seeked"].forEach(type => {
+    audio.addEventListener(type, updateListenUi);
+  });
+  audio.addEventListener("playing", () => {
+    listenState.loading = false;
+    updateListenUi();
+  });
+  audio.addEventListener("waiting", () => {
+    listenState.loading = true;
+    updateListenUi();
+  });
+  audio.addEventListener("ended", () => {
+    audio.currentTime = 0;
+    updateListenUi();
+  });
+  audio.addEventListener("error", () => {
+    if (!audio.getAttribute("src")) return;
+    listenState.failed = true;
+    listenState.loading = false;
+    updateListenUi();
+    showToast("Couldn’t load the audio. Check your connection and try again.");
+    setTimeout(() => {
+      listenState.failed = false;
+      resetAudio(audio);
+      updateListenUi();
+    }, 4000);
+  });
+
+  if ("mediaSession" in navigator) {
+    const handlers = {
+      play: () => startListening(),
+      pause: () => audio.pause(),
+      seekbackward: () => skipListening(-15),
+      seekforward: () => skipListening(15)
+    };
+    Object.entries(handlers).forEach(([action, handler]) => {
+      try {
+        navigator.mediaSession.setActionHandler(action, handler);
+      } catch {
+        // Unsupported action on this browser.
+      }
+    });
+  }
 }
 
 // Toast helper
