@@ -1603,3 +1603,8 @@ body.dark-mode .install-banner-go {
   margin-top: 36px;
   margin-bottom: 12px;
 }
+
+/* Pray follows Reflect as one closing pair: a little closer together */
+.reading-prayer .section-label {
+  margin-top: 40px;
+}

@@ -963,7 +963,7 @@ function renderMeditation(plan, entry) {
     const quote = expanded ? fullQuote : phrase.quote;
     (canToggle ? quoteText : staticQuote).textContent = quote;
     toggle.setAttribute("aria-expanded", String(expanded));
-    hint.textContent = expanded ? "Tap verse for today’s phrase" : "Tap verse for the full verse";
+    hint.textContent = expanded ? "Tap for today’s phrase" : "Tap for the full verse";
     part.textContent = expanded ? "Full verse" : `Part ${phraseIndex + 1} of ${phraseCount}`;
     part.hidden = phraseCount < 2;
     heading.classList.toggle("is-medium", quote.length > 40 && quote.length <= 80);
