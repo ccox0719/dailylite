@@ -401,8 +401,11 @@ function flattenVerseContent(tokens) {
     .replace(/\s*\n\s*/g, "\n")
     .replace(/\s{2,}/g, " ")
     .replace(/ ([,;:.!?])/g, "$1")
+    // Rejoin possessives and contractions split across tokens ("Ahithophel’ s")
+    .replace(/([’'])\s+(s|t|d|m|ll|re|ve)\b/g, "$1$2")
     .replace(/([,;:.!?])(?=[A-Za-z0-9])/g, "$1 ")
-    .replace(/([”’])(?=[A-Za-z0-9])/g, "$1 ")
+    // Space after a closing quote, but not inside a possessive or contraction
+    .replace(/([”’])(?=[A-Za-z0-9])(?!(?:s|t|d|m|ll|re|ve)\b)/g, "$1 ")
     .trim();
 }
 

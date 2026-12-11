@@ -303,22 +303,6 @@ button {
   margin: 0;
 }
 
-.reading-body::first-letter {
-  float: left;
-  font-family: var(--font-head);
-  font-weight: 500;
-  font-size: 3.55em;
-  line-height: 0.8;
-  margin: 0.06em 0.08em 0 -0.02em;
-  color: var(--text);
-}
-
-.reading-body::first-line {
-  text-transform: uppercase;
-  font-size: 0.8em;
-  letter-spacing: 0.07em;
-}
-
 .reading-body p {
   margin: 0 0 1em;
 }
@@ -1159,7 +1143,6 @@ button {
    (Chrome/Edge 110+, Safari via -webkit-; others keep the float above.)
    =========================================================== */
 @supports (initial-letter: 2) or (-webkit-initial-letter: 2) {
-  .reading-body::first-letter,
   .reading-bsb .verse-paragraph.chapter-opening::first-letter {
     float: none;
     font-size: 1em;
@@ -1483,7 +1466,7 @@ body.dark-mode .install-banner-go {
   align-items: center;
   flex-wrap: wrap;
   gap: 6px 4px;
-  margin: 0 auto 26px;
+  margin: 0 0 26px;
   font-family: var(--font-ui);
 }
 
@@ -1611,4 +1594,12 @@ body.dark-mode .install-banner-go {
 .listen-bar.unavailable .listen-toggle {
   border-color: var(--rule-strong) !important;
   color: var(--muted) !important;
+}
+
+/* Scripture heading sits with the passage: left-aligned, closer to it */
+.section-label.scripture-label {
+  justify-content: flex-start;
+  max-width: var(--measure);
+  margin-top: 36px;
+  margin-bottom: 12px;
 }
