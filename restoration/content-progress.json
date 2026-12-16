@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "status": "in-progress",
+  "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
+  "stagedFile": "restoration/staged-readings.json",
+  "stagedBlobSha": "a9859ce97ab615346fbbcf78374dd05c7bec9738",
+  "completedCount": 10,
+  "total": 1134,
+  "lastCompleted": {
+    "dayIndex": 10,
+    "reference": "Genesis 12",
+    "decision": "keep",
+    "existingDays": [
+      10
+    ]
+  },
+  "next": {
+    "dayIndex": 11,
+    "reference": "Genesis 13",
+    "decision": "keep",
+    "existingDays": [
+      11
+    ]
+  },
+  "verifiedChecks": [
+    "exact ledger prefix",
+    "unique references and day indices",
+    "complete title/body/question/prayer fields",
+    "required contextual bridges separate from chapter summaries",
+    "remote staged readback matches"
+  ]
+}
