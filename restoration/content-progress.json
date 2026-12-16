@@ -3,23 +3,21 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "0b4ede64aecd5bea627c7e7b53674f93511441b9",
-  "completedCount": 40,
+  "stagedBlobSha": "b62ac2efda341aad05eea101ee0c235a816a2f90",
+  "completedCount": 50,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 40,
-    "reference": "Genesis 43",
-    "decision": "keep",
-    "existingDays": [
-      40
-    ]
+    "dayIndex": 50,
+    "reference": "Matthew 3",
+    "decision": "restore",
+    "existingDays": []
   },
   "next": {
-    "dayIndex": 41,
-    "reference": "Genesis 44",
+    "dayIndex": 51,
+    "reference": "Matthew 4",
     "decision": "keep",
     "existingDays": [
-      41
+      49
     ]
   },
   "verifiedChecks": [
