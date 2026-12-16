@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "plan": "Dwelling With God",
+  "translation": "BSB",
+  "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
+  "entries": [
+    {
+      "title": "Light Spoken",
+      "reference": "Genesis 1",
+      "body": "God creates the heavens and the earth, bringing light, order, and abundant life into the world. He makes humanity in His image, gives men and women responsibility for creation, and calls what He has made very good.",
+      "questions": "How might being made in God's image shape the way you treat the people entrusted to your care today?",
+      "prayer": "Creator God, help me honor Your image in others and faithfully care for what You have given me.",
+      "dayIndex": 1
+    },
+    {
+      "title": "Given Breath",
+      "reference": "Genesis 2",
+      "body": "God rests on the seventh day, forms the man from the dust, and places him in the garden to tend it. He provides a companion for the man, establishing the first marriage and showing that human life is meant for relationship.",
+      "questions": "How does God's personal involvement in creation change the way you view your daily work and relationships?",
+      "prayer": "God who formed me with care, help me live aware of Your nearness and receive Your good gifts with gratitude.",
+      "dayIndex": 2
+    },
+    {
+      "title": "The First Fracture",
+      "reference": "Genesis 3",
+      "body": "The serpent questions God's command, and the man and woman disobey, recognize their nakedness, and hide. God seeks them out, announces the consequences of their sin, and clothes them before sending them from the garden.",
+      "questions": "When shame tempts you to hide, what does God's willingness to seek Adam and Eve teach you about approaching Him honestly?",
+      "prayer": "Merciful God, meet me where I hide and teach me to trust Your goodness again.",
+      "dayIndex": 3
+    },
+    {
+      "title": "The Warning to Cain",
+      "reference": "Genesis 4",
+      "body": "Cain grows angry when God looks favorably on Abel and his offering. God warns Cain about sin, but Cain kills his brother; afterward, God confronts him, judges him, and places a mark of protection on him.",
+      "questions": "What resentment or comparison do you need to bring before God before it shapes your choices?",
+      "prayer": "Patient God, help me listen to Your warnings and choose love over bitterness.",
+      "dayIndex": 4
+    },
+    {
+      "title": "Noah Finds Favor",
+      "reference": "Genesis 6",
+      "body": "Human wickedness and violence fill the earth, but Noah finds favor with God and walks faithfully with Him. God announces the coming flood, instructs Noah to build an ark, and promises to establish His covenant with him.",
+      "questions": "What might faithful obedience look like for you when the outcome is still uncertain?",
+      "prayer": "Faithful God, give me courage to trust You and obey even when the way is unclear.",
+      "dayIndex": 5,
+      "contextNote": "Genesis 5 traces the family line from Adam through Seth to Noah. Enoch walks with God, and Noah's father expresses hope that his son will bring relief from the hardship of working the cursed ground."
+    },
+    {
+      "title": "Held Through Judgment",
+      "reference": "Genesis 7",
+      "body": "Noah, his family, and the animals enter the ark as God commands. God shuts Noah in, the floodwaters cover the earth, and those inside the ark survive the judgment.",
+      "questions": "What does God's provision for Noah teach you about trusting His faithfulness when you cannot control your circumstances?",
+      "prayer": "Sovereign God, help me trust Your faithfulness and follow Your word even when circumstances overwhelm me.",
+      "dayIndex": 6
+    },
+    {
+      "title": "God Remembers Noah",
+      "reference": "Genesis 8",
+      "body": "God remembers Noah and causes the floodwaters to recede. Noah waits for dry ground and God's instruction before leaving the ark, then builds an altar and offers sacrifices in worship.",
+      "questions": "How can you respond in worship and patient trust when a season of waiting begins to give way to renewal?",
+      "prayer": "God who remembers, strengthen my hope as I wait and help me respond to Your mercy with worship.",
+      "dayIndex": 7
+    },
+    {
+      "title": "Covenant Mercy",
+      "reference": "Genesis 9",
+      "body": "God blesses Noah's family, establishes a covenant with all living creatures, and gives the rainbow as its sign. Yet Noah's drunkenness and his sons' responses show that human brokenness remains even after the flood.",
+      "questions": "How does God's covenant faithfulness encourage you when you recognize that human weakness still persists?",
+      "prayer": "Covenant-keeping God, thank You for Your mercy; help me respond to Your faithfulness with humble obedience.",
+      "dayIndex": 8
+    },
+    {
+      "title": "Scattered at Babel",
+      "reference": "Genesis 11",
+      "body": "The people build a city and tower to make a name for themselves and avoid being scattered. God confuses their language, disperses them across the earth, and the chapter then traces Shem's family line to Abram.",
+      "questions": "Where are you tempted to build your own security or reputation instead of trusting God's purposes?",
+      "prayer": "God of wisdom, humble my heart and align my ambitions with Your purposes.",
+      "dayIndex": 9,
+      "contextNote": "Genesis 10 traces Noah's descendants through Shem, Ham, and Japheth into the peoples and lands of the ancient world. Babel explains how humanity became scattered across the earth."
+    },
+    {
+      "title": "Called Forward",
+      "reference": "Genesis 12",
+      "body": "God calls Abram to leave his country and promises to bless him and all the families of the earth through him. Abram obeys and travels to Canaan, but a famine takes him to Egypt, where fear leads him to misrepresent his relationship with Sarai.",
+      "questions": "Where do you find it easier to trust God's promise than to trust Him when circumstances become difficult?",
+      "prayer": "Calling God, help me step forward in faith and remain truthful when fear tempts me to protect myself.",
+      "dayIndex": 10
+    }
+  ]
+}
