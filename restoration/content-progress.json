@@ -3,23 +3,23 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "972b26f00aa97d311a34f9bc309d0e66d469e9be",
-  "completedCount": 70,
+  "stagedBlobSha": "8769c4498b6c49e18e73df1b2339058f9dbfe2d9",
+  "completedCount": 80,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 70,
-    "reference": "Matthew 23",
+    "dayIndex": 80,
+    "reference": "Exodus 5",
     "decision": "keep",
     "existingDays": [
-      66
+      75
     ]
   },
   "next": {
-    "dayIndex": 71,
-    "reference": "Matthew 24",
+    "dayIndex": 81,
+    "reference": "Exodus 6",
     "decision": "keep",
     "existingDays": [
-      67
+      76
     ]
   },
   "verifiedChecks": [
