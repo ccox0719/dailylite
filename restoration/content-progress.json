@@ -3,21 +3,23 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "602e0527060829daaf06987555489997a8fbffcc",
-  "completedCount": 60,
+  "stagedBlobSha": "972b26f00aa97d311a34f9bc309d0e66d469e9be",
+  "completedCount": 70,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 60,
-    "reference": "Matthew 13",
-    "decision": "restore",
-    "existingDays": []
-  },
-  "next": {
-    "dayIndex": 61,
-    "reference": "Matthew 14",
+    "dayIndex": 70,
+    "reference": "Matthew 23",
     "decision": "keep",
     "existingDays": [
-      57
+      66
+    ]
+  },
+  "next": {
+    "dayIndex": 71,
+    "reference": "Matthew 24",
+    "decision": "keep",
+    "existingDays": [
+      67
     ]
   },
   "verifiedChecks": [
