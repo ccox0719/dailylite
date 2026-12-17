@@ -3,23 +3,23 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "cf04e651894d70231307f40fef4b11e699e79c72",
-  "completedCount": 110,
+  "stagedBlobSha": "48729e21d964327661262bde9a5f9724e7af60c9",
+  "completedCount": 120,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 110,
-    "reference": "Exodus 35",
+    "dayIndex": 120,
+    "reference": "Mark 9",
     "decision": "keep",
     "existingDays": [
-      104
+      117
     ]
   },
   "next": {
-    "dayIndex": 111,
-    "reference": "Exodus 40",
+    "dayIndex": 121,
+    "reference": "Mark 10",
     "decision": "keep",
     "existingDays": [
-      109
+      118
     ]
   },
   "verifiedChecks": [
