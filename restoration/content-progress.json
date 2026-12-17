@@ -3,23 +3,23 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "5a15843a64f945e1cc4716ae31fb3c7500f7a6c5",
-  "completedCount": 300,
+  "stagedBlobSha": "afefe8fcaf665136e19bdf6d4bfdc37556370aa7",
+  "completedCount": 310,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 300,
-    "reference": "Joshua 8",
+    "dayIndex": 310,
+    "reference": "Joshua 21",
     "decision": "keep",
     "existingDays": [
-      297
+      309
     ]
   },
   "next": {
-    "dayIndex": 301,
-    "reference": "Joshua 9",
+    "dayIndex": 311,
+    "reference": "Joshua 22",
     "decision": "keep",
     "existingDays": [
-      298
+      310
     ]
   },
   "verifiedChecks": [
