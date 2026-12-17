@@ -3,23 +3,23 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "59c24ee049f4420c73da44446a0ca45aa1bcbd6a",
-  "completedCount": 220,
+  "stagedBlobSha": "dcb20bf71aa4369280fef8773c35ea3cf7e46537",
+  "completedCount": 230,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 220,
-    "reference": "John 11",
+    "dayIndex": 230,
+    "reference": "John 21",
     "decision": "keep",
     "existingDays": [
-      218
+      228
     ]
   },
   "next": {
-    "dayIndex": 221,
-    "reference": "John 12",
+    "dayIndex": 231,
+    "reference": "Deuteronomy 1",
     "decision": "keep",
     "existingDays": [
-      219
+      229
     ]
   },
   "verifiedChecks": [
