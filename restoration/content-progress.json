@@ -3,23 +3,23 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "df17756952b827c72a143e4c57b3a39386e6cccf",
-  "completedCount": 130,
+  "stagedBlobSha": "3c7688ce0c93aa5db74c0e232cc9c888c9b02706",
+  "completedCount": 140,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 130,
-    "reference": "Leviticus 3",
+    "dayIndex": 140,
+    "reference": "Leviticus 14",
     "decision": "keep",
     "existingDays": [
-      127
+      137
     ]
   },
   "next": {
-    "dayIndex": 131,
-    "reference": "Leviticus 4",
+    "dayIndex": 141,
+    "reference": "Leviticus 15",
     "decision": "keep",
     "existingDays": [
-      128
+      138
     ]
   },
   "verifiedChecks": [
