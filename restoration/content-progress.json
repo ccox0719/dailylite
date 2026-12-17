@@ -3,23 +3,23 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "f364aad41090bae74aabcc5b95009ca5fdf48e72",
-  "completedCount": 170,
+  "stagedBlobSha": "1451af7541701dd067d8509e6ef3985bddee275d",
+  "completedCount": 180,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 170,
-    "reference": "Luke 17",
+    "dayIndex": 180,
+    "reference": "Numbers 5",
     "decision": "keep",
     "existingDays": [
-      166
+      177
     ]
   },
   "next": {
-    "dayIndex": 171,
-    "reference": "Luke 18",
+    "dayIndex": 181,
+    "reference": "Numbers 6",
     "decision": "keep",
     "existingDays": [
-      167
+      178
     ]
   },
   "verifiedChecks": [
