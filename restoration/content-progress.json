@@ -3,23 +3,23 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "4fb29da0e4e86d26fee4d818a461ee521eeab20f",
-  "completedCount": 190,
+  "stagedBlobSha": "94fd8a0eb19941b977bfaca14d961fceef0c4810",
+  "completedCount": 200,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 190,
-    "reference": "Numbers 16",
+    "dayIndex": 200,
+    "reference": "Numbers 27",
     "decision": "keep",
     "existingDays": [
-      187
+      198
     ]
   },
   "next": {
-    "dayIndex": 191,
-    "reference": "Numbers 17",
+    "dayIndex": 201,
+    "reference": "Numbers 28",
     "decision": "keep",
     "existingDays": [
-      188
+      199
     ]
   },
   "verifiedChecks": [
