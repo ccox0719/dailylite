@@ -3,23 +3,23 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "e07e29eca8e5bf8d2ec34fccb6823f15dd6f8962",
-  "completedCount": 250,
+  "stagedBlobSha": "165718028c28b54c01232557857a07dc1858b168",
+  "completedCount": 260,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 250,
-    "reference": "Deuteronomy 20",
+    "dayIndex": 260,
+    "reference": "Deuteronomy 30",
     "decision": "keep",
     "existingDays": [
-      247
+      257
     ]
   },
   "next": {
-    "dayIndex": 251,
-    "reference": "Deuteronomy 21",
+    "dayIndex": 261,
+    "reference": "Deuteronomy 31",
     "decision": "keep",
     "existingDays": [
-      248
+      258
     ]
   },
   "verifiedChecks": [
