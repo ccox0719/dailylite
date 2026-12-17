@@ -3,23 +3,23 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "34d9537f68fb1663e8f0cd146464d8c800b1cbef",
-  "completedCount": 320,
+  "stagedBlobSha": "385c7004fc9520e8f2200db26c4bdc6809091b43",
+  "completedCount": 330,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 320,
-    "reference": "Romans 7",
+    "dayIndex": 330,
+    "reference": "Judges 1",
     "decision": "keep",
     "existingDays": [
-      487
+      317
     ]
   },
   "next": {
-    "dayIndex": 321,
-    "reference": "Romans 8",
+    "dayIndex": 331,
+    "reference": "Judges 2",
     "decision": "keep",
     "existingDays": [
-      488
+      318
     ]
   },
   "verifiedChecks": [
