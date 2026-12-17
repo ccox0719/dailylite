@@ -3,23 +3,23 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "48729e21d964327661262bde9a5f9724e7af60c9",
-  "completedCount": 120,
+  "stagedBlobSha": "df17756952b827c72a143e4c57b3a39386e6cccf",
+  "completedCount": 130,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 120,
-    "reference": "Mark 9",
+    "dayIndex": 130,
+    "reference": "Leviticus 3",
     "decision": "keep",
     "existingDays": [
-      117
+      127
     ]
   },
   "next": {
-    "dayIndex": 121,
-    "reference": "Mark 10",
+    "dayIndex": 131,
+    "reference": "Leviticus 4",
     "decision": "keep",
     "existingDays": [
-      118
+      128
     ]
   },
   "verifiedChecks": [
