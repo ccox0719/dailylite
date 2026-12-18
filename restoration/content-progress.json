@@ -3,24 +3,20 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "36693b01f5e0837fb7b075523a9e743f1fa9ee11",
-  "completedCount": 500,
+  "stagedBlobSha": "b1c250f8918bd6544cbcbc96696a54f4ef08ee72",
+  "completedCount": 510,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 500,
-    "reference": "2 Kings 25",
-    "decision": "keep",
-    "existingDays": [
-      481
-    ]
+    "dayIndex": 510,
+    "reference": "1 Chronicles 21",
+    "decision": "restore",
+    "existingDays": []
   },
   "next": {
-    "dayIndex": 501,
-    "reference": "Colossians 1",
-    "decision": "keep",
-    "existingDays": [
-      669
-    ]
+    "dayIndex": 511,
+    "reference": "1 Chronicles 22",
+    "decision": "restore",
+    "existingDays": []
   },
   "verifiedChecks": [
     "exact ledger prefix",
