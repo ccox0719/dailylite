@@ -3,18 +3,18 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "24f51663f4824c963c5a106b3948cc4ee66c150e",
-  "completedCount": 530,
+  "stagedBlobSha": "9728063b25dc4ae4632aaea38c5d2629e6c51a0c",
+  "completedCount": 540,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 530,
-    "reference": "2 Chronicles 20",
+    "dayIndex": 540,
+    "reference": "2 Chronicles 30",
     "decision": "restore",
     "existingDays": []
   },
   "next": {
-    "dayIndex": 531,
-    "reference": "2 Chronicles 21",
+    "dayIndex": 541,
+    "reference": "2 Chronicles 31",
     "decision": "restore",
     "existingDays": []
   },
