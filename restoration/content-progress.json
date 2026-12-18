@@ -3,23 +3,21 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "700a1cfdca3aac6fe00c7e49f7e21787ecb2453a",
-  "completedCount": 440,
+  "stagedBlobSha": "d29decd467b1fd93ba2a8ffb239b456976249d81",
+  "completedCount": 450,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 440,
-    "reference": "2 Samuel 20",
-    "decision": "keep",
-    "existingDays": [
-      404
-    ]
+    "dayIndex": 450,
+    "reference": "1 Kings 1",
+    "decision": "restore",
+    "existingDays": []
   },
   "next": {
-    "dayIndex": 441,
-    "reference": "2 Samuel 21",
+    "dayIndex": 451,
+    "reference": "1 Kings 2",
     "decision": "keep",
     "existingDays": [
-      405
+      424
     ]
   },
   "verifiedChecks": [
