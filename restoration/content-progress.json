@@ -3,20 +3,18 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "b7804751dbd9e842f5118379d53f0fc45d91cbbe",
-  "completedCount": 520,
+  "stagedBlobSha": "24f51663f4824c963c5a106b3948cc4ee66c150e",
+  "completedCount": 530,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 520,
-    "reference": "1 Thessalonians 5",
-    "decision": "keep",
-    "existingDays": [
-      342
-    ]
+    "dayIndex": 530,
+    "reference": "2 Chronicles 20",
+    "decision": "restore",
+    "existingDays": []
   },
   "next": {
-    "dayIndex": 521,
-    "reference": "2 Chronicles 7",
+    "dayIndex": 531,
+    "reference": "2 Chronicles 21",
     "decision": "restore",
     "existingDays": []
   },
