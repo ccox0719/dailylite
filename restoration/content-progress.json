@@ -3,18 +3,18 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "9728063b25dc4ae4632aaea38c5d2629e6c51a0c",
-  "completedCount": 540,
+  "stagedBlobSha": "348c75ae269f0d9bb469560d998fc9be1b7ad4d2",
+  "completedCount": 550,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 540,
-    "reference": "2 Chronicles 30",
+    "dayIndex": 550,
+    "reference": "Ezra 1",
     "decision": "restore",
     "existingDays": []
   },
   "next": {
-    "dayIndex": 541,
-    "reference": "2 Chronicles 31",
+    "dayIndex": 551,
+    "reference": "Ezra 3",
     "decision": "restore",
     "existingDays": []
   },
