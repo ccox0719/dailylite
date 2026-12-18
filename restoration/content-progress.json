@@ -3,23 +3,23 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "39e082db2a252ea421c0eb95902ed97137e1387f",
-  "completedCount": 350,
+  "stagedBlobSha": "2867494b2b188c69631c31fc16a9cb71b6b9fa49",
+  "completedCount": 360,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 350,
-    "reference": "Judges 21",
+    "dayIndex": 360,
+    "reference": "1 Corinthians 10",
     "decision": "keep",
     "existingDays": [
-      337
+      417
     ]
   },
   "next": {
-    "dayIndex": 351,
-    "reference": "1 Corinthians 1",
+    "dayIndex": 361,
+    "reference": "1 Corinthians 11",
     "decision": "keep",
     "existingDays": [
-      408
+      418
     ]
   },
   "verifiedChecks": [
