@@ -3,23 +3,23 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "5c7205d6c3c103fcf7fb5f9ed02a9b5890f7f9e9",
-  "completedCount": 400,
+  "stagedBlobSha": "30a7874f83238b09af685ecd60879c303644507c",
+  "completedCount": 410,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 400,
-    "reference": "1 Samuel 17",
+    "dayIndex": 410,
+    "reference": "1 Samuel 27",
     "decision": "keep",
     "existingDays": [
-      365
+      375
     ]
   },
   "next": {
-    "dayIndex": 401,
-    "reference": "1 Samuel 18",
+    "dayIndex": 411,
+    "reference": "1 Samuel 28",
     "decision": "keep",
     "existingDays": [
-      366
+      376
     ]
   },
   "verifiedChecks": [
