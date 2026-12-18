@@ -3,23 +3,23 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "eac74858400bf3bdb913054477b5f8dd025d946b",
-  "completedCount": 420,
+  "stagedBlobSha": "ca2fd94df6c1ea8f30d6c107e5f49b4f4514f788",
+  "completedCount": 430,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 420,
-    "reference": "Galatians 6",
+    "dayIndex": 430,
+    "reference": "2 Samuel 10",
     "decision": "keep",
     "existingDays": [
-      384
+      394
     ]
   },
   "next": {
-    "dayIndex": 421,
-    "reference": "2 Samuel 1",
+    "dayIndex": 431,
+    "reference": "2 Samuel 11",
     "decision": "keep",
     "existingDays": [
-      385
+      395
     ]
   },
   "verifiedChecks": [
