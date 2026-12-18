@@ -3,20 +3,24 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "348c75ae269f0d9bb469560d998fc9be1b7ad4d2",
-  "completedCount": 550,
+  "stagedBlobSha": "40c5e9134449f2ae98c604baa641464503aab12c",
+  "completedCount": 560,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 550,
-    "reference": "Ezra 1",
-    "decision": "restore",
-    "existingDays": []
+    "dayIndex": 560,
+    "reference": "1 Timothy 2",
+    "decision": "keep",
+    "existingDays": [
+      686
+    ]
   },
   "next": {
-    "dayIndex": 551,
-    "reference": "Ezra 3",
-    "decision": "restore",
-    "existingDays": []
+    "dayIndex": 561,
+    "reference": "1 Timothy 3",
+    "decision": "keep",
+    "existingDays": [
+      687
+    ]
   },
   "verifiedChecks": [
     "exact ledger prefix",
