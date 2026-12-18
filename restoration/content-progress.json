@@ -3,21 +3,23 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "d29decd467b1fd93ba2a8ffb239b456976249d81",
-  "completedCount": 450,
+  "stagedBlobSha": "2186f36c56aa5f1f05b93b88914ec79bf839fdc6",
+  "completedCount": 460,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 450,
-    "reference": "1 Kings 1",
-    "decision": "restore",
-    "existingDays": []
-  },
-  "next": {
-    "dayIndex": 451,
-    "reference": "1 Kings 2",
+    "dayIndex": 460,
+    "reference": "1 Kings 11",
     "decision": "keep",
     "existingDays": [
-      424
+      433
+    ]
+  },
+  "next": {
+    "dayIndex": 461,
+    "reference": "1 Kings 12",
+    "decision": "keep",
+    "existingDays": [
+      434
     ]
   },
   "verifiedChecks": [
