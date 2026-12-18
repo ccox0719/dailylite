@@ -3,23 +3,21 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "2867494b2b188c69631c31fc16a9cb71b6b9fa49",
-  "completedCount": 360,
+  "stagedBlobSha": "cb46285b94f0a5fe71e3ec49a4749cfaaab6f543",
+  "completedCount": 370,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 360,
-    "reference": "1 Corinthians 10",
-    "decision": "keep",
-    "existingDays": [
-      417
-    ]
+    "dayIndex": 370,
+    "reference": "Ruth 4",
+    "decision": "restore",
+    "existingDays": []
   },
   "next": {
-    "dayIndex": 361,
-    "reference": "1 Corinthians 11",
+    "dayIndex": 371,
+    "reference": "2 Corinthians 1",
     "decision": "keep",
     "existingDays": [
-      418
+      445
     ]
   },
   "verifiedChecks": [
