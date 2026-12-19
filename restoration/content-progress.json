@@ -3,18 +3,18 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "5855d08ebd82c5c8687575d268063365340b07d4",
-  "completedCount": 610,
+  "stagedBlobSha": "177d5ffcfa8d0eef73f675fb63f8b5897b588aa8",
+  "completedCount": 620,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 610,
-    "reference": "Job 19",
+    "dayIndex": 620,
+    "reference": "Job 29",
     "decision": "restore",
     "existingDays": []
   },
   "next": {
-    "dayIndex": 611,
-    "reference": "Job 20",
+    "dayIndex": 621,
+    "reference": "Job 30",
     "decision": "restore",
     "existingDays": []
   },
