@@ -3,20 +3,24 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "3416ff77fb1a7eb8fec581755e78c4017dfeae23",
-  "completedCount": 580,
+  "stagedBlobSha": "43e89413663c931408c6215f7bab7d065954c452",
+  "completedCount": 590,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 580,
-    "reference": "Esther 2",
-    "decision": "restore",
-    "existingDays": []
+    "dayIndex": 590,
+    "reference": "Titus 2",
+    "decision": "keep",
+    "existingDays": [
+      706
+    ]
   },
   "next": {
-    "dayIndex": 581,
-    "reference": "Esther 3",
-    "decision": "restore",
-    "existingDays": []
+    "dayIndex": 591,
+    "reference": "Titus 3",
+    "decision": "keep",
+    "existingDays": [
+      707
+    ]
   },
   "verifiedChecks": [
     "exact ledger prefix",
