@@ -3,24 +3,20 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "2e1791c770a7cbb03cecfc9ebc0342a1453f926e",
-  "completedCount": 790,
+  "stagedBlobSha": "738bde43d6a0250308dccacbea90261717c6b41c",
+  "completedCount": 800,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 790,
-    "reference": "Hebrews 9",
-    "decision": "keep",
-    "existingDays": [
-      732
-    ]
+    "dayIndex": 800,
+    "reference": "Proverbs 6",
+    "decision": "restore",
+    "existingDays": []
   },
   "next": {
-    "dayIndex": 791,
-    "reference": "Hebrews 10",
-    "decision": "keep",
-    "existingDays": [
-      733
-    ]
+    "dayIndex": 801,
+    "reference": "Proverbs 7",
+    "decision": "restore",
+    "existingDays": []
   },
   "verifiedChecks": [
     "exact ledger prefix",
