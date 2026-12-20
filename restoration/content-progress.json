@@ -3,18 +3,18 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "738bde43d6a0250308dccacbea90261717c6b41c",
-  "completedCount": 800,
+  "stagedBlobSha": "0ace4b769cd80a3b2a36341eca83bff8cced1938",
+  "completedCount": 810,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 800,
-    "reference": "Proverbs 6",
+    "dayIndex": 810,
+    "reference": "Proverbs 16",
     "decision": "restore",
     "existingDays": []
   },
   "next": {
-    "dayIndex": 801,
-    "reference": "Proverbs 7",
+    "dayIndex": 811,
+    "reference": "Proverbs 17",
     "decision": "restore",
     "existingDays": []
   },
