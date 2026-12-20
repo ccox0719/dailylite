@@ -3,20 +3,24 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "e171d5e314e1ef6dfbf6ebe144da5900440b132b",
-  "completedCount": 850,
+  "stagedBlobSha": "a63fe0ccaec33340c55189368587a765b62af385",
+  "completedCount": 860,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 850,
-    "reference": "Song of Solomon 3",
-    "decision": "restore",
-    "existingDays": []
+    "dayIndex": 860,
+    "reference": "Isaiah 2",
+    "decision": "keep",
+    "existingDays": [
+      498
+    ]
   },
   "next": {
-    "dayIndex": 851,
-    "reference": "Song of Solomon 4",
-    "decision": "restore",
-    "existingDays": []
+    "dayIndex": 861,
+    "reference": "Isaiah 3",
+    "decision": "keep",
+    "existingDays": [
+      499
+    ]
   },
   "verifiedChecks": [
     "exact ledger prefix",
