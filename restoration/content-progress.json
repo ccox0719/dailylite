@@ -3,18 +3,18 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "d52ae523c504d41295f71fa21aa183ff7ce70a2f",
-  "completedCount": 840,
+  "stagedBlobSha": "e171d5e314e1ef6dfbf6ebe144da5900440b132b",
+  "completedCount": 850,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 840,
-    "reference": "Ecclesiastes 10",
+    "dayIndex": 850,
+    "reference": "Song of Solomon 3",
     "decision": "restore",
     "existingDays": []
   },
   "next": {
-    "dayIndex": 841,
-    "reference": "Ecclesiastes 11",
+    "dayIndex": 851,
+    "reference": "Song of Solomon 4",
     "decision": "restore",
     "existingDays": []
   },
