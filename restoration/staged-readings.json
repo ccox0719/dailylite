@@ -5871,6 +5871,87 @@
       "questions": "What evidence of God's faithfulness gives you a reason to praise Him today?",
       "prayer": "Lord, open my eyes to Your faithful work and fill my heart with joyful praise.",
       "dayIndex": 730
+    },
+    {
+      "title": "Holy Is the King",
+      "reference": "Psalms 99",
+      "body": "The psalm declares that the Lord reigns over all peoples and loves justice. It remembers Moses, Aaron, and Samuel calling upon Him and receiving answers. The people are summoned to worship the holy God who forgives and also holds them accountable.",
+      "questions": "How does God's holiness shape the way you approach Him in prayer?",
+      "prayer": "Holy Lord, teach me to worship You with reverence and walk in Your justice.",
+      "dayIndex": 731
+    },
+    {
+      "title": "Enter with Thanksgiving",
+      "reference": "Psalms 100",
+      "body": "This short psalm calls all the earth to serve the Lord with gladness. It reminds worshipers that God made them and that they belong to Him as His people and sheep. It invites them to give thanks for His enduring goodness, love, and faithfulness.",
+      "questions": "What can you thank God for today as someone who belongs to Him?",
+      "prayer": "Lord, fill my heart with thanksgiving for Your goodness and lasting faithfulness.",
+      "dayIndex": 732
+    },
+    {
+      "title": "Integrity in the King's House",
+      "reference": "Psalms 101",
+      "body": "David pledges to sing of God's love and justice and to live with integrity. He describes the conduct he will refuse to tolerate and the faithful people he desires around him. His commitments concern both his own household and the administration of justice in the city.",
+      "questions": "What private decision could bring your daily conduct into greater agreement with your faith?",
+      "prayer": "Lord, help me practice integrity in my home and wherever You have given me responsibility.",
+      "dayIndex": 733
+    },
+    {
+      "title": "Human Frailty and the Eternal Lord",
+      "reference": "Psalms 102",
+      "body": "An afflicted worshiper pours out his grief, describing physical weakness, isolation, and distress. He then turns to God's enduring reign and expresses hope that the Lord will have compassion on Zion. The psalm contrasts human frailty and the changing creation with God's unchanging years.",
+      "questions": "How can God's enduring faithfulness give you hope when your own strength fails?",
+      "prayer": "Lord, hear me in my weakness and anchor my hope in Your unchanging character.",
+      "dayIndex": 734
+    },
+    {
+      "title": "Remember His Benefits",
+      "reference": "Psalms 103",
+      "body": "David calls himself to praise the Lord and remember His forgiveness, healing, redemption, and compassion. He recalls God's dealings with Israel and emphasizes His mercy toward those who fear Him. The psalm concludes by inviting all God's works to bless Him.",
+      "questions": "Which expression of God's mercy do you most need to remember today?",
+      "prayer": "Father, thank You for Your compassion and forgiveness; keep me from forgetting Your goodness.",
+      "dayIndex": 735
+    },
+    {
+      "title": "The Wisdom of the Creator",
+      "reference": "Psalms 104",
+      "body": "The psalm praises God's majesty through a sweeping description of creation, from the heavens and seas to animals, vegetation, and human life. All living things depend upon Him for provision and breath. The writer responds with a desire to praise the Lord throughout his life.",
+      "questions": "What part of creation helps you recognize your daily dependence on God?",
+      "prayer": "Creator God, awaken my wonder at Your wisdom and teach me gratitude for Your provision.",
+      "dayIndex": 736
+    },
+    {
+      "title": "Remember His Covenant",
+      "reference": "Psalms 105",
+      "body": "The psalm calls Israel to praise God and remember His covenant with Abraham, Isaac, and Jacob. It recounts Joseph's suffering and rise to power, Israel's growth in Egypt, the Exodus, and God's provision in the wilderness. God gives His people the promised land so they may observe His instructions.",
+      "questions": "How does remembering God's faithfulness encourage you to obey Him today?",
+      "prayer": "Lord, keep Your faithfulness fresh in my memory and strengthen my willingness to obey You.",
+      "dayIndex": 737
+    },
+    {
+      "title": "Mercy Despite Israel's Rebellion",
+      "reference": "Psalms 106",
+      "body": "The psalm confesses Israel's repeated sins, recalling their unbelief at the sea, rebellion in the wilderness, idolatry, and disobedience in the promised land. Despite these failures, God repeatedly shows mercy and remembers His covenant. The psalm ends with a plea for deliverance and renewed praise.",
+      "questions": "What repeated pattern of disobedience do you need to confess and turn away from?",
+      "prayer": "Merciful Lord, forgive my rebellion and lead me toward faithful obedience.",
+      "dayIndex": 738
+    },
+    {
+      "title": "Let the Redeemed Give Thanks",
+      "reference": "Psalms 107",
+      "body": "This psalm describes people rescued by God from wandering, imprisonment, suffering, and storms at sea. Each group cries to Him in distress and is urged to thank Him for His steadfast love. The closing verses invite the wise to recognize His mercy through changing circumstances.",
+      "questions": "Where have you experienced God's help in distress that you can remember with thanksgiving?",
+      "prayer": "Lord, thank You for hearing cries for help; teach me to recognize Your steadfast love.",
+      "dayIndex": 739
+    },
+    {
+      "title": "Appealing to God Against False Accusations",
+      "reference": "Psalms 109",
+      "body": "David cries out to God amid hatred, betrayal, and false accusations. He calls for judgment against his accuser and describes his own weakness and suffering. He asks the Lord to act for the sake of His steadfast love and vows to praise Him publicly for defending the needy.",
+      "questions": "How can you bring the pain of being wronged to God rather than seeking personal revenge?",
+      "prayer": "Lord, hear me when I am wronged, guard my heart from vengeance, and help me trust Your justice.",
+      "dayIndex": 740,
+      "contextNote": "Context — Psalms 108: This omitted psalm combines portions of Psalms 57 and 60, joining praise and confident prayer for God's help."
     }
   ]
 }
