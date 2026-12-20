@@ -3,23 +3,23 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "88f6d09f7abc0c7097aa657fb2b83e64cec105e3",
-  "completedCount": 870,
+  "stagedBlobSha": "6be25e282f27e30c9261f6dffc7c4ab21e7c7d39",
+  "completedCount": 880,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 870,
-    "reference": "Isaiah 12",
+    "dayIndex": 880,
+    "reference": "Isaiah 22",
     "decision": "keep",
     "existingDays": [
-      508
+      518
     ]
   },
   "next": {
-    "dayIndex": 871,
-    "reference": "Isaiah 13",
+    "dayIndex": 881,
+    "reference": "Isaiah 23",
     "decision": "keep",
     "existingDays": [
-      509
+      519
     ]
   },
   "verifiedChecks": [
