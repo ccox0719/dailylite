@@ -3,20 +3,18 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "b9018b3470df7ed4d6319e60d30a8891439a5288",
-  "completedCount": 830,
+  "stagedBlobSha": "d52ae523c504d41295f71fa21aa183ff7ce70a2f",
+  "completedCount": 840,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 830,
-    "reference": "James 5",
-    "decision": "keep",
-    "existingDays": [
-      316
-    ]
+    "dayIndex": 840,
+    "reference": "Ecclesiastes 10",
+    "decision": "restore",
+    "existingDays": []
   },
   "next": {
-    "dayIndex": 831,
-    "reference": "Ecclesiastes 1",
+    "dayIndex": 841,
+    "reference": "Ecclesiastes 11",
     "decision": "restore",
     "existingDays": []
   },
