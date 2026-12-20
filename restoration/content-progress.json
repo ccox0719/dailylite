@@ -3,20 +3,24 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "b7270d6235b954a2dcba94cd7746e4112a329616",
-  "completedCount": 780,
+  "stagedBlobSha": "2e1791c770a7cbb03cecfc9ebc0342a1453f926e",
+  "completedCount": 790,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 780,
-    "reference": "Psalms 149",
-    "decision": "restore",
-    "existingDays": []
+    "dayIndex": 790,
+    "reference": "Hebrews 9",
+    "decision": "keep",
+    "existingDays": [
+      732
+    ]
   },
   "next": {
-    "dayIndex": 781,
-    "reference": "Psalms 150",
-    "decision": "restore",
-    "existingDays": []
+    "dayIndex": 791,
+    "reference": "Hebrews 10",
+    "decision": "keep",
+    "existingDays": [
+      733
+    ]
   },
   "verifiedChecks": [
     "exact ledger prefix",
