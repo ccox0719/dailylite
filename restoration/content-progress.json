@@ -3,18 +3,18 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "b636389f822edbadf5ffcecfa95ce19662f32b67",
-  "completedCount": 750,
+  "stagedBlobSha": "dd83f0292313379f94915172e6472c47c9d1ab6e",
+  "completedCount": 760,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 750,
-    "reference": "Psalms 119",
+    "dayIndex": 760,
+    "reference": "Psalms 129",
     "decision": "restore",
     "existingDays": []
   },
   "next": {
-    "dayIndex": 751,
-    "reference": "Psalms 120",
+    "dayIndex": 761,
+    "reference": "Psalms 130",
     "decision": "restore",
     "existingDays": []
   },
