@@ -3,23 +3,23 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "da6bcae1e4647e82c936deab2a92b3c0daafa21e",
-  "completedCount": 1030,
+  "stagedBlobSha": "07526634a8274c566b865ce4e8486bc49fffc0ba",
+  "completedCount": 1040,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 1030,
-    "reference": "Ezekiel 46",
+    "dayIndex": 1040,
+    "reference": "Daniel 7",
     "decision": "keep",
     "existingDays": [
-      667
+      679
     ]
   },
   "next": {
-    "dayIndex": 1031,
-    "reference": "Ezekiel 47",
+    "dayIndex": 1041,
+    "reference": "Daniel 8",
     "decision": "keep",
     "existingDays": [
-      668
+      680
     ]
   },
   "verifiedChecks": [
