@@ -3,23 +3,23 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "fe457673b062c91340b5abe43dcdf8801c10a313",
-  "completedCount": 960,
+  "stagedBlobSha": "61a297c017e256567d2b57f4f2ebb80c1aca2cef",
+  "completedCount": 970,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 960,
-    "reference": "Jeremiah 34",
+    "dayIndex": 970,
+    "reference": "Jeremiah 44",
     "decision": "keep",
     "existingDays": [
-      600
+      610
     ]
   },
   "next": {
-    "dayIndex": 961,
-    "reference": "Jeremiah 35",
+    "dayIndex": 971,
+    "reference": "Jeremiah 45",
     "decision": "keep",
     "existingDays": [
-      601
+      611
     ]
   },
   "verifiedChecks": [
