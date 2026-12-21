@@ -3,24 +3,20 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "61a297c017e256567d2b57f4f2ebb80c1aca2cef",
-  "completedCount": 970,
+  "stagedBlobSha": "4d4f9140f5fbdbaba76a83b44b282c55bb51f1d5",
+  "completedCount": 980,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 970,
-    "reference": "Jeremiah 44",
-    "decision": "keep",
-    "existingDays": [
-      610
-    ]
+    "dayIndex": 980,
+    "reference": "Lamentations 2",
+    "decision": "restore",
+    "existingDays": []
   },
   "next": {
-    "dayIndex": 971,
-    "reference": "Jeremiah 45",
-    "decision": "keep",
-    "existingDays": [
-      611
-    ]
+    "dayIndex": 981,
+    "reference": "Lamentations 3",
+    "decision": "restore",
+    "existingDays": []
   },
   "verifiedChecks": [
     "exact ledger prefix",
