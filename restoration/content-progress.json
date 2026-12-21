@@ -3,23 +3,23 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "5df863d379bbf2a7767be0f3a41feecdc1f3a10c",
-  "completedCount": 990,
+  "stagedBlobSha": "d1be759431b625236092e77e68e0322a38ec500c",
+  "completedCount": 1000,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 990,
-    "reference": "Ezekiel 6",
+    "dayIndex": 1000,
+    "reference": "Ezekiel 16",
     "decision": "keep",
     "existingDays": [
-      627
+      637
     ]
   },
   "next": {
-    "dayIndex": 991,
-    "reference": "Ezekiel 7",
+    "dayIndex": 1001,
+    "reference": "Ezekiel 17",
     "decision": "keep",
     "existingDays": [
-      628
+      638
     ]
   },
   "verifiedChecks": [
