@@ -3,23 +3,23 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "74e96e70a3390238ead38e8f5669621388a35e20",
-  "completedCount": 1070,
+  "stagedBlobSha": "e958e919998ff017527d47c6eccba71cecbb3e05",
+  "completedCount": 1080,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 1070,
-    "reference": "Amos 8",
+    "dayIndex": 1080,
+    "reference": "Micah 4",
     "decision": "keep",
     "existingDays": [
-      722
+      753
     ]
   },
   "next": {
-    "dayIndex": 1071,
-    "reference": "Amos 9",
+    "dayIndex": 1081,
+    "reference": "Micah 5",
     "decision": "keep",
     "existingDays": [
-      723
+      754
     ]
   },
   "verifiedChecks": [
