@@ -3,23 +3,23 @@
   "status": "in-progress",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "3e713bc781d2f1bb5a05dea7ffe2640ab1b31ffc",
-  "completedCount": 1090,
+  "stagedBlobSha": "3d600b2dffdbb510368c63b8905ba104ae6445a6",
+  "completedCount": 1100,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 1090,
-    "reference": "Zephaniah 1",
+    "dayIndex": 1100,
+    "reference": "Zechariah 6",
     "decision": "keep",
     "existingDays": [
-      770
+      801
     ]
   },
   "next": {
-    "dayIndex": 1091,
-    "reference": "Zephaniah 2",
+    "dayIndex": 1101,
+    "reference": "Zechariah 7",
     "decision": "keep",
     "existingDays": [
-      771
+      802
     ]
   },
   "verifiedChecks": [
