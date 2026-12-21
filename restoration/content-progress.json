@@ -21,5 +21,22 @@
     "complete title/body/question/prayer fields",
     "required contextual bridges separate from chapter summaries",
     "remote staged readback matches"
-  ]
+  ],
+  "integration": {
+    "status": "bundles-verified",
+    "planFile": "dwelling-with-god-whole-bible.json",
+    "planBlobSha": "2aeeb348df8752487bbf0c6332a5a40de7862032",
+    "planId": "dwelling-with-god-whole-bible-v2",
+    "meditationsFile": "meditations-whole-bible.json",
+    "meditationsBlobSha": "278a304a4417a883673db78d7ca4e64dc1c73ad2",
+    "meditationsCount": 117,
+    "weekGroups": 99,
+    "multipleMeditationWeeks": 16,
+    "remaining": [
+      "Wire revised bundle as default while preserving original stored plans and legacy bundle; map old progress by reference, not old index/day; preserve explicitly edited local plans and never falsely mark restored chapters read.",
+      "Render separate labeled contextNote; support grouped weekly meditation data (all original meditations preserved, exact study anchor within assigned week, choose among multiple without dropping any).",
+      "Verify safe date/progress migration, navigation, storage, reference parsing and offline behavior; current app removes service workers and fetches BSB online, so implement an explicit safe offline strategy and tests.",
+      "Open review PR only after verification; no merge or deployment."
+    ]
+  }
 }
