@@ -1,27 +1,20 @@
 {
   "version": 1,
-  "status": "in-progress",
+  "status": "content-complete",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "1562647fb8535f816ad7c1edb47d115fc9a0f269",
-  "completedCount": 1130,
+  "stagedBlobSha": "f91fe79d864ae23b3c465b4327786cd27094b9e8",
+  "completedCount": 1134,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 1130,
-    "reference": "Revelation 18",
+    "dayIndex": 1134,
+    "reference": "Revelation 22",
     "decision": "keep",
     "existingDays": [
-      792
+      795
     ]
   },
-  "next": {
-    "dayIndex": 1131,
-    "reference": "Revelation 19",
-    "decision": "keep",
-    "existingDays": [
-      793
-    ]
-  },
+  "next": null,
   "verifiedChecks": [
     "exact ledger prefix",
     "unique references and day indices",
