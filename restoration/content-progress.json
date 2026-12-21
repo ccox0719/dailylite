@@ -23,7 +23,7 @@
     "remote staged readback matches"
   ],
   "integration": {
-    "status": "bundles-verified",
+    "status": "app-integrated-offline-and-browser-testing-pending",
     "planFile": "dwelling-with-god-whole-bible.json",
     "planBlobSha": "2aeeb348df8752487bbf0c6332a5a40de7862032",
     "planId": "dwelling-with-god-whole-bible-v2",
@@ -33,10 +33,16 @@
     "weekGroups": 99,
     "multipleMeditationWeeks": 16,
     "remaining": [
-      "Wire revised bundle as default while preserving original stored plans and legacy bundle; map old progress by reference, not old index/day; preserve explicitly edited local plans and never falsely mark restored chapters read.",
-      "Render separate labeled contextNote; support grouped weekly meditation data (all original meditations preserved, exact study anchor within assigned week, choose among multiple without dropping any).",
-      "Verify safe date/progress migration, navigation, storage, reference parsing and offline behavior; current app removes service workers and fetches BSB online, so implement an explicit safe offline strategy and tests.",
-      "Open review PR only after verification; no merge or deployment."
+      "Implement explicit offline support (current app unregisters service workers; BSB network-only). Use version-scoped cache and provide clear unavailable chapter status; do not delete unrelated caches.",
+      "Test actual browser navigation, reload, migration and offline behavior. Local Chromium launcher lacked its binary; Node VM tests passed but are not full browser tests. A durable test file is restoration-tests.cjs.",
+      "Review BSB lookup for all 66 books and valid chapter bounds against data; verify duplicate and omission bridges, storage failure recovery and no regressions; open PR only when fully tested."
+    ],
+    "appCommit": "51cc0108e0db681ed26d755f1e5a6227ef9d75ff",
+    "verifiedIntegrationChecks": [
+      "Node syntax check on app.js",
+      "Node VM tests across all 816 former cursor positions, exact and omitted references, custom plan preservation, migration idempotence, reference persistence, bounds, context UI, all grouped meditations and full-chapter parser",
+      "GitHub readback of all 3 integration files",
+      "Exact staged and bundled ledger sequence remains unchanged"
     ]
   }
 }
