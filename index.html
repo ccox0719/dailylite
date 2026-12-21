@@ -152,6 +152,7 @@
           <span class="walk-strip-phrase" id="walkStripPhrase"></span>
         </button>
         <div class="walk-detail" id="walkDetail" hidden>
+        <label id="meditationChoiceLabel" hidden>Choose a walk <select id="meditationChoice" aria-label="Choose this week’s walk"></select></label>
         <div class="meditation-heading">
           <span class="meditation-kicker">This week’s walk</span>
           <span class="meditation-source">
@@ -186,6 +187,10 @@
 
       <p class="reading-note-label" aria-hidden="true">Before you read</p>
       <section class="reading-body" id="readingBody" aria-label="Before you read"></section>
+      <section id="readingContextNote" hidden aria-label="Context note">
+        <p class="reading-note-label">Context note</p>
+        <p class="reading-body" id="readingContextText"></p>
+      </section>
 
       <div class="section-label scripture-label" id="scriptureHeading">
         <i class="bi bi-book" aria-hidden="true"></i>
@@ -320,7 +325,7 @@
     <div id="toast" class="toast"></div>
   </div>
 
-  <script src="app.js?v=walk-verse-toggle"></script>
+  <script src="app.js?v=whole-bible-v2"></script>
   <script src="install.js?v=compact" defer></script>
 </body>
 </html>

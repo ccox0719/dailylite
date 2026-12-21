@@ -532,7 +532,25 @@ function savePlanProgress() {
 }
 
 const DWELLING_PLAN_ID = "csv-1770836983614";
+const WHOLE_BIBLE_PLAN_ID = "dwelling-with-god-whole-bible-v2";
+// Exact former readings that the approved selection ledger condensed or skipped.
+const LEGACY_BRIDGE_TARGETS = {
+  "Exodus 36": "Exodus 40",
+  "Exodus 37": "Exodus 40",
+  "Exodus 38": "Exodus 40",
+  "Exodus 39": "Exodus 40",
+  "Leviticus 13": "Leviticus 14",
+  "Numbers 4": "Numbers 5",
+  "Numbers 26": "Numbers 27",
+  "Joshua 15": "Joshua 17",
+  "Joshua 16": "Joshua 17",
+  "Joshua 19": "Joshua 20",
+  "Isaiah 37": "Isaiah 38",
+  "Isaiah 39": "Isaiah 40"
+};
 let meditationWeeks = {};
+let wholeBibleMeditationWeeks = {};
+let meditationChoice = null;
 let bundledReadingIntros = new Map();
 
 function readingIntroKey(entry, body) {
@@ -562,18 +580,61 @@ async function loadBundledJson(path) {
 }
 
 async function loadDefaultPlan() {
-  try {
-    const response = await fetch("./dwelling-with-god.json");
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const plan = await response.json();
-    if (!plan.id || !Array.isArray(plan.entries) || plan.entries.length === 0) {
-      throw new Error("Invalid default study");
+  const plan = await loadBundledJson("./dwelling-with-god-whole-bible.json");
+  if (plan?.id !== WHOLE_BIBLE_PLAN_ID || plan.version !== 2 ||
+      !Array.isArray(plan.entries) || plan.entries.length !== 1134) return null;
+  return { ...plan, startDate: getTodayIso() };
+}
+
+// Local originals are never overwritten. Only a known, unedited legacy plan
+// switches automatically; an edited plan remains active with its own progress.
+function isUneditedLegacyPlan(local, original) {
+  if (!local || !original || local.id !== DWELLING_PLAN_ID ||
+      local.name !== original.name || local.entries?.length !== original.entries?.length) return false;
+  return local.entries.every((entry, i) => {
+    const base = original.entries[i];
+    return entry && ["reference", "dayIndex", "title", "questions", "prayer"].every(key => entry[key] === base[key]) &&
+      (entry.body === base.body || (typeof base.previousBody === "string" && entry.body === base.previousBody)) &&
+      Object.keys(entry).every(key => ["date", "previousBody", ...Object.keys(base)].includes(key));
+  });
+}
+
+function migrationCursor(legacy, revised, progress) {
+  if (!legacy?.entries?.length || !revised?.entries?.length) return null;
+  const saved = progress[legacy.id];
+  const savedIndex = Number.isInteger(saved) && saved >= 0 && saved < legacy.entries.length ? saved : -1;
+  const index = Math.max(savedIndex, findTodayEntryIndex(legacy));
+  const from = legacy.entries[index]?.reference;
+  const target = revised.entries.some(e => e.reference === from) ? from : LEGACY_BRIDGE_TARGETS[from];
+  const toIndex = revised.entries.findIndex(e => e.reference === target);
+  if (toIndex < 0) return null;
+  return { from, reference: target, index: toIndex, exact: from === target };
+}
+
+// Pure initialization decision. Writes are performed by init only after the
+// expanded plan is saved; the original plan and its progress remain intact.
+function prepareWholeBibleMigration(plans, activeId, progress, revised, original) {
+  if (!revised || plans.some(p => p.id === WHOLE_BIBLE_PLAN_ID)) return { plans, activeId, progress };
+  const legacy = plans.find(p => p.id === DWELLING_PLAN_ID);
+  // If the legacy bundle is temporarily unavailable, defer migration.
+  if (legacy && !original) return { plans, activeId, progress };
+  const added = clonePlan(revised);
+  const nextProgress = { ...progress };
+  let nextActive = activeId;
+  if (legacy) {
+    const cursor = migrationCursor(legacy, added, progress);
+    if (cursor) {
+      added.startDate = shiftIsoDate(getTodayIso(), -cursor.index);
+      nextProgress[added.id] = { reference: cursor.reference };
+      // A condensed chapter is not equivalent to a completed full chapter.
+      // Keep that reader on the original unless they explicitly select the revision.
+      if (activeId === legacy.id && cursor.exact && isUneditedLegacyPlan(legacy, original)) {
+        nextActive = added.id;
+      }
     }
-    return { ...plan, startDate: getTodayIso() };
-  } catch (error) {
-    console.warn("Could not load the bundled study", error);
-    return null;
   }
+  if (!nextActive || !plans.some(p => p.id === nextActive)) nextActive = added.id;
+  return { plans: [added, ...plans], activeId: nextActive, progress: nextProgress };
 }
 
 function loadPlans(defaultPlan) {
@@ -729,6 +790,11 @@ function updateFontControlLabels() {
 function getSavedEntryIndex(planId) {
   if (!planId || !state.planProgress) return null;
   const value = state.planProgress[planId];
+  if (value && typeof value.reference === "string") {
+    const plan = findPlanById(state.plans, planId);
+    const index = plan?.entries?.findIndex(e => e.reference === value.reference);
+    return Number.isInteger(index) && index >= 0 ? index : null;
+  }
   return typeof value === "number" ? value : null;
 }
 
@@ -759,7 +825,9 @@ function persistPlanProgress() {
   if (!state.planProgress) {
     state.planProgress = {};
   }
-  state.planProgress[plan.id] = state.currentEntryIndex;
+  const reference = plan.entries[state.currentEntryIndex]?.reference;
+  state.planProgress[plan.id] = plan.id === WHOLE_BIBLE_PLAN_ID && reference
+    ? { reference } : state.currentEntryIndex;
   savePlanProgress();
 }
 
@@ -904,10 +972,15 @@ function renderBsbText(reference) {
   performRemote();
 }
 
-function renderBodyText(rawText) {
+function renderBodyText(rawText, contextNote) {
   const container = document.getElementById("readingBody");
   if (!container) return;
   container.textContent = rawText || "";
+  const context = document.getElementById("readingContextNote");
+  if (context) {
+    context.hidden = !contextNote;
+    document.getElementById("readingContextText").textContent = contextNote || "";
+  }
 }
 
 let walkOpen = false;
@@ -942,11 +1015,47 @@ function applyWalkOpen() {
 function renderMeditation(plan, entry) {
   const panel = document.getElementById("meditation");
   const day = entry?.dayIndex;
-  const firstDay = day >= 385 ? 385 : 1;
+  const revised = plan?.id === WHOLE_BIBLE_PLAN_ID;
+  const firstDay = !revised && day >= 385 ? 385 : 1;
   const start = Number.isInteger(day) && day >= firstDay
     ? day - (day - firstDay) % 7
     : null;
-  const week = plan?.id === DWELLING_PLAN_ID ? meditationWeeks[start] : null;
+  const group = revised ? wholeBibleMeditationWeeks[start] || [] : [];
+  const groupKey = revised ? `whole-bible-${start}` : start;
+  const select = document.getElementById("meditationChoice");
+  const choiceLabel = document.getElementById("meditationChoiceLabel");
+  let week = plan?.id === DWELLING_PLAN_ID ? meditationWeeks[start] : null;
+  if (group.length) {
+    // All meditations stay accessible; prefer the closest chapter unless the
+    // reader has made a choice for this week.
+    if (meditationChoice?.key !== groupKey) {
+      meditationChoice = { key: groupKey, index: group.reduce((best, item, i) =>
+        Math.abs(item.anchorDay - day) < Math.abs(group[best].anchorDay - day) ? i : best, 0) };
+    }
+    week = group[meditationChoice.index] || group[0];
+  } else {
+    meditationChoice = null;
+  }
+  if (select && choiceLabel) {
+    choiceLabel.hidden = group.length <= 1;
+    select.replaceChildren();
+    if (group.length > 1) {
+      group.forEach((item, i) => {
+        const option = document.createElement("option");
+        option.value = String(i);
+        option.textContent = item.title + " · " + item.anchorReference;
+        select.appendChild(option);
+      });
+      select.value = String(meditationChoice.index);
+      select.onchange = () => {
+        meditationChoice = { key: groupKey, index: Number(select.value) };
+        renderMeditation(plan, entry);
+        walkOpen = true;
+        applyWalkOpen();
+      };
+    }
+  }
+  const weekKey = revised && week ? `${groupKey}-${week.originalWeekStart}` : start;
   panel.hidden = !week;
   // The day's own title and devotional always show; the walk sits above them.
   document.getElementById("readingTitleRow").hidden = false;
@@ -961,7 +1070,7 @@ function renderMeditation(plan, entry) {
 
   document.getElementById("meditationTitle").textContent = week.title;
   document.getElementById("meditationReference").textContent = week.reference;
-  document.getElementById("meditationConnection").textContent = week.studyConnection;
+  document.getElementById("meditationConnection").textContent = week.studyConnection || "";
   const verseContext = document.getElementById("meditationVerseContext");
   verseContext.textContent = week.verseContext || "";
   verseContext.hidden = !week.verseContext;
@@ -976,15 +1085,15 @@ function renderMeditation(plan, entry) {
 
   // The walk stays folded to one line so the day's reading leads. It opens by
   // itself on the first day of a new week, until it is folded away.
-  if (shownMeditationWeek !== start) {
-    shownMeditationWeek = start;
+  if (shownMeditationWeek !== weekKey) {
+    shownMeditationWeek = weekKey;
     contextPanel.open = false;
-    walkOpen = dayOfWeek === 0 && !readWalkSeen(start);
+    walkOpen = dayOfWeek === 0 && !readWalkSeen(weekKey);
   }
   document.getElementById("walkStripPhrase").textContent = `“${phrase.quote}”`;
   document.getElementById("walkStrip").onclick = () => {
     walkOpen = !walkOpen;
-    if (!walkOpen) markWalkSeen(start);
+    if (!walkOpen) markWalkSeen(weekKey);
     applyWalkOpen();
   };
   applyWalkOpen();
@@ -1023,9 +1132,7 @@ function renderCurrentEntry() {
   if (!plan || !Array.isArray(plan.entries) || plan.entries.length === 0) {
     readingTitle.textContent = "No reading for today";
     scriptureReference.textContent = "";
-    readingBody.textContent =
-      "There is no entry for today in the active plan.\n\n" +
-      "You can add one via the plan editor below.";
+    renderBodyText("There is no entry for today in the active plan.\n\nYou can add one via the plan editor below.");
     readingQuestions.textContent = "";
     readingPrayer.textContent = "";
     readingFooter.textContent = "";
@@ -1044,7 +1151,7 @@ function renderCurrentEntry() {
   readingTitle.textContent = entry?.title || "Untitled";
   const reference = entry?.reference || "";
   scriptureReference.textContent = reference ? ` · ${reference}` : "";
-  renderBodyText(getReadingIntro(plan, entry));
+  renderBodyText(getReadingIntro(plan, entry), entry?.contextNote);
   readingQuestions.textContent = entry?.questions || "";
   readingPrayer.textContent = entry?.prayer || "";
 
@@ -1081,6 +1188,7 @@ function findTodayEntryIndex(plan) {
       if (dayIndex > 0) {
         const byDayIndex = entries.findIndex(e => e.dayIndex === dayIndex);
         if (byDayIndex >= 0) return byDayIndex;
+        if (plan.id === WHOLE_BIBLE_PLAN_ID && dayIndex > entries.length) return entries.length - 1;
       }
     }
   }
@@ -1193,23 +1301,41 @@ let lastBsbRequest = null;
 
 async function init() {
   initListen();
-  const [defaultPlan, meditations] = await Promise.all([
+  const [defaultPlan, original, meditations, wholeMeditations] = await Promise.all([
     loadDefaultPlan(),
-    loadBundledJson("meditations.json")
+    loadBundledJson("dwelling-with-god.json"),
+    loadBundledJson("meditations.json"),
+    loadBundledJson("meditations-whole-bible.json")
   ]);
-  if (meditations?.version === 1 && meditations.weeks) {
-    meditationWeeks = meditations.weeks;
+  if (meditations?.version === 1 && meditations.weeks) meditationWeeks = meditations.weeks;
+  if (wholeMeditations?.version === 2 && wholeMeditations.planId === WHOLE_BIBLE_PLAN_ID) {
+    wholeBibleMeditationWeeks = wholeMeditations.weeks || {};
   }
-  bundledReadingIntros = new Map((defaultPlan?.entries ?? [])
+  bundledReadingIntros = new Map((original?.entries ?? [])
     .filter(entry => typeof entry.previousBody === "string")
     .map(entry => [readingIntroKey(entry, entry.previousBody), entry.body]));
-  state.plans = loadPlans(defaultPlan);
-  state.activePlanId = loadActivePlanId(state.plans, defaultPlan);
-  state.planProgress = loadPlanProgress();
-  state.currentEntryIndex = getInitialEntryIndexForPlan(getCurrentPlan());
-  if (state.currentEntryIndex >= 0) {
-    persistPlanProgress();
+  const storedPlans = readStoredPlans();
+  const originalProgress = loadPlanProgress();
+  const storedActiveId = localStorage.getItem(STORAGE_KEY_ACTIVE);
+  const existingActive = storedPlans.some(p => p.id === storedActiveId) ? storedActiveId : null;
+  const initial = prepareWholeBibleMigration(storedPlans, existingActive, originalProgress, defaultPlan, original);
+  state.plans = initial.plans.length ? initial.plans : loadPlans(original ? { ...original, startDate: getTodayIso() } : null);
+  state.activePlanId = initial.activeId || loadActivePlanId(state.plans, defaultPlan);
+  state.planProgress = initial.progress;
+  // Save the new plan before writing its active ID or cursor. If storage is full
+  // leave the former on-disk plan untouched and continue with it.
+  try {
+    savePlans(state.plans);
+  } catch (error) {
+    console.warn("Could not save revised study; keeping existing plans", error);
+    if (storedPlans.length) {
+      state.plans = storedPlans;
+      state.activePlanId = existingActive || storedPlans[0].id;
+      state.planProgress = originalProgress;
+    }
   }
+  state.currentEntryIndex = getInitialEntryIndexForPlan(getCurrentPlan());
+  if (state.currentEntryIndex >= 0) persistPlanProgress();
   state.themeMode = loadThemeMode();
   applyTheme(state.themeMode);
   const savedSettings = loadDisplaySettings();
@@ -1217,11 +1343,12 @@ async function init() {
     state.displaySettings = savedSettings;
   }
   applyDisplaySettings(state.displaySettings);
-  savePlans(state.plans);
-  saveActivePlanId(state.activePlanId);
+  try { saveActivePlanId(state.activePlanId); } catch (error) {
+    console.warn("Could not save active plan", error);
+  }
 
   setupPlanSelect();
-  wireMenu(defaultPlan);
+  wireMenu(defaultPlan || findPlanById(state.plans, WHOLE_BIBLE_PLAN_ID) || (original ? { ...original, startDate: getTodayIso() } : null));
   wireEditor();
   setupPlanUpload();
   wireUploadShortcut();
@@ -1243,7 +1370,8 @@ function setupPlanSelect() {
   state.plans.forEach(plan => {
     const opt = document.createElement("option");
     opt.value = plan.id;
-    opt.textContent = formatPlanName(plan.name) || plan.name || "Untitled Plan";
+    opt.textContent = (formatPlanName(plan.name) || plan.name || "Untitled Plan") +
+      (plan.id === DWELLING_PLAN_ID && state.plans.some(p => p.id === WHOLE_BIBLE_PLAN_ID) ? " (Original)" : "");
     opt.dataset.planId = plan.id;
     if (plan.id === state.activePlanId) opt.selected = true;
     select.appendChild(opt);
@@ -1305,6 +1433,7 @@ function wireMenu(defaultPlan) {
 
   resetSampleBtn.disabled = !defaultPlan;
   resetSampleBtn.addEventListener("click", () => {
+    if (!defaultPlan) return;
     const plan = findPlanById(state.plans, defaultPlan.id);
     if (!plan) state.plans.unshift(clonePlan(defaultPlan));
     state.activePlanId = defaultPlan.id;
@@ -1322,6 +1451,13 @@ function wireMenu(defaultPlan) {
     if (!plan || !Array.isArray(plan.entries) || plan.entries.length === 0) {
       showToast("No active plan entries to reset");
       return;
+    }
+    if (plan.id === WHOLE_BIBLE_PLAN_ID) {
+      // Reset the calendar as well as the saved cursor so a reload does not
+      // immediately jump back to the former date-based position.
+      plan.startDate = getTodayIso();
+      plan.entries.forEach(entry => { delete entry.date; });
+      savePlans(state.plans);
     }
     state.currentEntryIndex = -1;
     setEntryIndex(0);
