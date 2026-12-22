@@ -269,6 +269,315 @@ const SAMPLE_PLAN = {
 const HELLOAO_BASE_URL = "https://bible.helloao.org/api";
 const BSB_TRANSLATION_CODE = "BSB";
 
+// Cache validated public BSB JSON by exact API URL, independently of service
+// worker control. A first online reading is available after an offline reload.
+async function fetchBsbJson(url, validate) {
+  let cache = null;
+  try {
+    if (typeof caches !== "undefined" && typeof location !== "undefined") {
+      cache = await caches.open("dailylite-bsb-v1:" + new URL(".", location.href).pathname);
+      const stored = await cache.match(url);
+      if (stored) {
+        const data = await stored.json();
+        if (validate(data)) return data;
+        await cache.delete(url);
+      }
+    }
+  } catch (error) {
+    console.warn("BSB offline cache unavailable", error);
+  }
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("BSB request failed");
+  const copy = response.clone();
+  const data = await response.json();
+  if (!validate(data)) throw new Error("Unexpected BSB response");
+  if (cache) {
+    try { await cache.put(url, copy); }
+    catch (error) { console.warn("Could not save BSB chapter for offline reading", error); }
+  }
+  return data;
+}
+
+// Canonical BSB book IDs use USFM identifiers, as documented by the API.
+// The chapter bounds come from the immutable chapter-selection ledger.
+const BSB_CANONICAL_BOOKS = {
+  "GENESIS": {
+    "id": "GEN",
+    "chapters": 50
+  },
+  "EXODUS": {
+    "id": "EXO",
+    "chapters": 40
+  },
+  "LEVITICUS": {
+    "id": "LEV",
+    "chapters": 27
+  },
+  "NUMBERS": {
+    "id": "NUM",
+    "chapters": 36
+  },
+  "DEUTERONOMY": {
+    "id": "DEU",
+    "chapters": 34
+  },
+  "JOSHUA": {
+    "id": "JOS",
+    "chapters": 24
+  },
+  "JUDGES": {
+    "id": "JDG",
+    "chapters": 21
+  },
+  "RUTH": {
+    "id": "RUT",
+    "chapters": 4
+  },
+  "1SAMUEL": {
+    "id": "1SA",
+    "chapters": 31
+  },
+  "2SAMUEL": {
+    "id": "2SA",
+    "chapters": 24
+  },
+  "1KINGS": {
+    "id": "1KI",
+    "chapters": 22
+  },
+  "2KINGS": {
+    "id": "2KI",
+    "chapters": 25
+  },
+  "1CHRONICLES": {
+    "id": "1CH",
+    "chapters": 29
+  },
+  "2CHRONICLES": {
+    "id": "2CH",
+    "chapters": 36
+  },
+  "EZRA": {
+    "id": "EZR",
+    "chapters": 10
+  },
+  "NEHEMIAH": {
+    "id": "NEH",
+    "chapters": 13
+  },
+  "ESTHER": {
+    "id": "EST",
+    "chapters": 10
+  },
+  "JOB": {
+    "id": "JOB",
+    "chapters": 42
+  },
+  "PSALMS": {
+    "id": "PSA",
+    "chapters": 150
+  },
+  "PROVERBS": {
+    "id": "PRO",
+    "chapters": 31
+  },
+  "ECCLESIASTES": {
+    "id": "ECC",
+    "chapters": 12
+  },
+  "SONGOFSOLOMON": {
+    "id": "SNG",
+    "chapters": 8
+  },
+  "ISAIAH": {
+    "id": "ISA",
+    "chapters": 66
+  },
+  "JEREMIAH": {
+    "id": "JER",
+    "chapters": 52
+  },
+  "LAMENTATIONS": {
+    "id": "LAM",
+    "chapters": 5
+  },
+  "EZEKIEL": {
+    "id": "EZK",
+    "chapters": 48
+  },
+  "DANIEL": {
+    "id": "DAN",
+    "chapters": 12
+  },
+  "HOSEA": {
+    "id": "HOS",
+    "chapters": 14
+  },
+  "JOEL": {
+    "id": "JOL",
+    "chapters": 3
+  },
+  "AMOS": {
+    "id": "AMO",
+    "chapters": 9
+  },
+  "OBADIAH": {
+    "id": "OBA",
+    "chapters": 1
+  },
+  "JONAH": {
+    "id": "JON",
+    "chapters": 4
+  },
+  "MICAH": {
+    "id": "MIC",
+    "chapters": 7
+  },
+  "NAHUM": {
+    "id": "NAM",
+    "chapters": 3
+  },
+  "HABAKKUK": {
+    "id": "HAB",
+    "chapters": 3
+  },
+  "ZEPHANIAH": {
+    "id": "ZEP",
+    "chapters": 3
+  },
+  "HAGGAI": {
+    "id": "HAG",
+    "chapters": 2
+  },
+  "ZECHARIAH": {
+    "id": "ZEC",
+    "chapters": 14
+  },
+  "MALACHI": {
+    "id": "MAL",
+    "chapters": 4
+  },
+  "MATTHEW": {
+    "id": "MAT",
+    "chapters": 28
+  },
+  "MARK": {
+    "id": "MRK",
+    "chapters": 16
+  },
+  "LUKE": {
+    "id": "LUK",
+    "chapters": 24
+  },
+  "JOHN": {
+    "id": "JHN",
+    "chapters": 21
+  },
+  "ACTS": {
+    "id": "ACT",
+    "chapters": 28
+  },
+  "ROMANS": {
+    "id": "ROM",
+    "chapters": 16
+  },
+  "1CORINTHIANS": {
+    "id": "1CO",
+    "chapters": 16
+  },
+  "2CORINTHIANS": {
+    "id": "2CO",
+    "chapters": 13
+  },
+  "GALATIANS": {
+    "id": "GAL",
+    "chapters": 6
+  },
+  "EPHESIANS": {
+    "id": "EPH",
+    "chapters": 6
+  },
+  "PHILIPPIANS": {
+    "id": "PHP",
+    "chapters": 4
+  },
+  "COLOSSIANS": {
+    "id": "COL",
+    "chapters": 4
+  },
+  "1THESSALONIANS": {
+    "id": "1TH",
+    "chapters": 5
+  },
+  "2THESSALONIANS": {
+    "id": "2TH",
+    "chapters": 3
+  },
+  "1TIMOTHY": {
+    "id": "1TI",
+    "chapters": 6
+  },
+  "2TIMOTHY": {
+    "id": "2TI",
+    "chapters": 4
+  },
+  "TITUS": {
+    "id": "TIT",
+    "chapters": 3
+  },
+  "PHILEMON": {
+    "id": "PHM",
+    "chapters": 1
+  },
+  "HEBREWS": {
+    "id": "HEB",
+    "chapters": 13
+  },
+  "JAMES": {
+    "id": "JAS",
+    "chapters": 5
+  },
+  "1PETER": {
+    "id": "1PE",
+    "chapters": 5
+  },
+  "2PETER": {
+    "id": "2PE",
+    "chapters": 3
+  },
+  "1JOHN": {
+    "id": "1JN",
+    "chapters": 5
+  },
+  "2JOHN": {
+    "id": "2JN",
+    "chapters": 1
+  },
+  "3JOHN": {
+    "id": "3JN",
+    "chapters": 1
+  },
+  "JUDE": {
+    "id": "JUD",
+    "chapters": 1
+  },
+  "REVELATION": {
+    "id": "REV",
+    "chapters": 22
+  },
+  "PSALM": {
+    "id": "PSA",
+    "chapters": 150
+  },
+  "SONGOFSONGS": {
+    "id": "SNG",
+    "chapters": 8
+  },
+  "CANTICLES": {
+    "id": "SNG",
+    "chapters": 8
+  }
+};
 let bsbBookLookup = null;
 let bookListPromise = null;
 let bsbBookAliases = null;
@@ -301,11 +610,8 @@ function parseReference(reference) {
 function loadBookLookup() {
   if (bsbBookLookup) return Promise.resolve(bsbBookLookup);
   if (bookListPromise) return bookListPromise;
-  bookListPromise = fetch(`${HELLOAO_BASE_URL}/${BSB_TRANSLATION_CODE}/books.json`)
-    .then(res => {
-      if (!res.ok) throw new Error("BSB book list request failed");
-      return res.json();
-    })
+  bookListPromise = fetchBsbJson(`${HELLOAO_BASE_URL}/${BSB_TRANSLATION_CODE}/books.json`,
+    data => Array.isArray(data?.books) && data.books.length > 0)
     .then(data => {
       const books = data?.books || [];
       bsbBookLookup = new Map();
@@ -351,6 +657,8 @@ function loadBookLookup() {
 
 function findBookId(bookName) {
   if (!bookName) return Promise.resolve(null);
+  const canonical = BSB_CANONICAL_BOOKS[normalizeBookKey(bookName)];
+  if (canonical) return Promise.resolve(canonical.id);
   return loadBookLookup().then(lookup => {
     if (!lookup) return null;
     const direct = lookup.get(normalizeBookKey(bookName));
@@ -888,23 +1196,22 @@ function findPlanById(plans, id) {
 
 function callBsbApi(reference) {
   const parsed = parseReference(reference);
-  if (!parsed) return Promise.resolve(null);
+  if (!parsed || parsed.chapter < 1) return Promise.resolve(null);
+  const canonical = BSB_CANONICAL_BOOKS[normalizeBookKey(parsed.bookName)];
+  if (canonical && parsed.chapter > canonical.chapters) return Promise.resolve(null);
 
   const normalized = reference.trim();
   const cached = bsbCache.get(normalized);
   if (cached) return Promise.resolve(cached);
 
-  lastBsbRequest = normalized;
-
   return findBookId(parsed.bookName)
     .then(bookId => {
       if (!bookId) return null;
-      return fetch(`${HELLOAO_BASE_URL}/${BSB_TRANSLATION_CODE}/${bookId}/${parsed.chapter}.json`);
-    })
-    .then(res => {
-      if (!res) return null;
-      if (!res.ok) throw new Error("BSB chapter request failed");
-      return res.json();
+      return fetchBsbJson(`${HELLOAO_BASE_URL}/${BSB_TRANSLATION_CODE}/${bookId}/${parsed.chapter}.json`,
+        data => data?.translation?.id === BSB_TRANSLATION_CODE && data?.book?.id === bookId &&
+          Number(data?.chapter?.number) === parsed.chapter &&
+          Array.isArray(data?.chapter?.content) &&
+          data.chapter.content.some(block => block?.type === "verse"));
     })
     .then(data => {
       const chapterInfo = extractVersesFromChapter(data?.chapter, parsed.start, parsed.end);
@@ -952,24 +1259,36 @@ function showBsbText(payload, reference = "") {
   setupListen(payload, reference || lastBsbRequest || "");
 }
 
+function setScriptureStatus(message) {
+  const status = document.getElementById("scriptureStatus");
+  if (!status) return;
+  status.textContent = message;
+  status.hidden = !message;
+}
+
+let bsbRequestGeneration = 0;
 function renderBsbText(reference) {
-  if (!reference) {
+  const generation = ++bsbRequestGeneration;
+  lastBsbRequest = reference?.trim() || null;
+  if (!lastBsbRequest) {
     hideBsbSection();
+    setScriptureStatus("");
     return;
   }
-  const normalized = reference.trim();
-  if (normalized === lastBsbRequest && bsbCache.has(normalized)) {
+  const normalized = lastBsbRequest;
+  if (bsbCache.has(normalized)) {
+    setScriptureStatus("");
     showBsbText(bsbCache.get(normalized), normalized);
     return;
   }
-
-  const performRemote = () => {
-    callBsbApi(normalized).then(text => {
-      if (reference.trim() !== lastBsbRequest) return;
-      showBsbText(text, normalized);
-    });
-  };
-  performRemote();
+  hideBsbSection();
+  setScriptureStatus("Loading Scripture…");
+  callBsbApi(normalized).then(text => {
+    if (generation !== bsbRequestGeneration) return;
+    showBsbText(text, normalized);
+    setScriptureStatus(text?.html ? "" :
+      "This chapter is not available right now. Connect to the internet to load Scripture that has not been saved on this device.");
+  });
 }
 
 function renderBodyText(rawText, contextNote) {
@@ -1139,7 +1458,7 @@ function renderCurrentEntry() {
     readingDate.textContent = formatDisplayDate(todayIso);
     updateProgressDisplay(0, 0);
     updateNavigationButtons(0);
-    hideBsbSection();
+    renderBsbText(null);
     renderMeditation(null, null);
     return;
   }
@@ -2255,27 +2574,13 @@ function showToast(message) {
   }, 2200);
 }
 
-// Init on load
-// Daily Lite doesn't use a service worker. Remove any left over from older
-// versions, since a stale one can block the stylesheet and data from loading.
-function removeStaleServiceWorkers() {
+// Offline shell is optional and never blocks online startup.
+function registerOfflineShell() {
   if (!("serviceWorker" in navigator)) return;
-  navigator.serviceWorker
-    .getRegistrations()
-    .then(registrations => {
-      if (!registrations.length) return;
-      return Promise.all(registrations.map(reg => reg.unregister()))
-        .then(() => ("caches" in window ? caches.keys() : []))
-        .then(keys => Promise.all(keys.map(key => caches.delete(key))))
-        .then(() => {
-          if (!sessionStorage.getItem("dailylite_sw_cleared")) {
-            sessionStorage.setItem("dailylite_sw_cleared", "1");
-            window.location.reload();
-          }
-        });
-    })
-    .catch(() => {});
+  navigator.serviceWorker.register("./serviceworker.js").catch(error => {
+    console.warn("Offline shell could not be installed", error);
+  });
 }
 
-removeStaleServiceWorkers();
+registerOfflineShell();
 document.addEventListener("DOMContentLoaded", init);
