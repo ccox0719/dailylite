@@ -33,8 +33,8 @@
     "weekGroups": 99,
     "multipleMeditationWeeks": 16,
     "remaining": [
-      "GitHub Actions run 50934149140 on pinned Ubuntu 24.04 runner is pending. First run 50934023231 passed Node tests but Playwright 1.56.1 could not install on ubuntu-latest (26.04). Check actual browser and live BSB tests; fix any failures.",
-      "Review storage failure handling and remaining navigation/offline issues; open PR only after tests pass. No merge/deploy."
+      "Check push workflow for browserTestCommit 243c730b3e248d34f4a8a8b98d56020133022f1c. Previous run 50934149140 installed Chromium and passed initial real browser offline reload with saved Scripture but timed out at uncached chapter because the test's route mock still fulfilled requests while browser was offline; retry explicitly aborts mocked Scripture requests offline.",
+      "Verify remaining real browser and live BSB book index tests, investigate failures; review storage failure recovery. Open PR only after checks pass. No merge/deploy."
     ],
     "appCommit": "51cc0108e0db681ed26d755f1e5a6227ef9d75ff",
     "verifiedIntegrationChecks": [
@@ -47,7 +47,7 @@
       "GitHub readback of offline code and browser CI files"
     ],
     "offlineCommit": "ba6bc7830f875a28e72a6f40cb573ffc26fc8966",
-    "browserTestCommit": "934d3274d85b6117ff1865f683c793df3e5662b7",
-    "browserWorkflowRun": 50934149140
+    "browserTestCommit": "243c730b3e248d34f4a8a8b98d56020133022f1c",
+    "browserWorkflowRun": null
   }
 }
