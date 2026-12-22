@@ -27,9 +27,12 @@ async function main(){
     const problems=[];
     async function open(seed){
       const context=await browser.newContext();
+      let scriptureOffline=false;
+      const offline=async()=>{scriptureOffline=true;await context.setOffline(true);};
       const page=await context.newPage();
-      page.on('pageerror',e=>problems.push(e.message));
+      page.on('pageerror',e=>{problems.push(e.message);console.error('PAGE ERROR',e.message);});
       await page.route('https://bible.helloao.org/api/BSB/**',async route=>{
+        if(scriptureOffline)return route.abort('internetdisconnected');
         const match=route.request().url().match(/\/([A-Z0-9]+)\/(\d+)\.json$/);
         if(!match)return route.abort();
         const [,id,num]=match;
@@ -48,7 +51,7 @@ async function main(){
       },{seed,keys});
       await page.goto(url);
       await page.waitForFunction(()=>document.getElementById('progressLabel')?.textContent.includes(' of '));
-      return {page,context};
+      return {page,context,offline};
     }
     const state=p=>p.evaluate(keys=>({plans:JSON.parse(localStorage.getItem(keys.plans)),active:localStorage.getItem(keys.active),progress:JSON.parse(localStorage.getItem(keys.progress))}),keys);
     const jump=async(p,day)=>{
@@ -57,14 +60,15 @@ async function main(){
       await p.locator('#jumpDayForm').evaluate(form=>form.requestSubmit());
       await p.waitForFunction(day=>document.getElementById('progressLabel').textContent==='Day '+day+' of 1134',day);
     };
-    let {page:p,context:c}=await open();
+    let {page:p,context:c,offline}=await open();
     assert.equal((await state(p)).active,revised.id);
     await p.waitForFunction(()=>document.getElementById('readingBsb').textContent.includes('Test Scripture GEN 1'));
     await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
     await p.waitForFunction(async()=>{const cache=await caches.open('dailylite-bsb-v1:/dailylite/');return !!(await cache.match('https://bible.helloao.org/api/BSB/GEN/1.json'));});
-    await c.setOffline(true);
+    await offline();
     await p.reload({waitUntil:'domcontentloaded'});
     await p.waitForFunction(()=>document.getElementById('readingBsb').textContent.includes('Test Scripture GEN 1'));
+    console.log('PASS: offline reload with saved Scripture');
     await jump(p,2);
     await p.waitForFunction(()=>document.getElementById('scriptureStatus').textContent.includes('not available'));
     assert.equal(await p.locator('#readingBsb').isVisible(),false);
