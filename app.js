@@ -269,6 +269,315 @@ const SAMPLE_PLAN = {
 const HELLOAO_BASE_URL = "https://bible.helloao.org/api";
 const BSB_TRANSLATION_CODE = "BSB";
 
+// Cache validated public BSB JSON by exact API URL, independently of service
+// worker control. A first online reading is available after an offline reload.
+async function fetchBsbJson(url, validate) {
+  let cache = null;
+  try {
+    if (typeof caches !== "undefined" && typeof location !== "undefined") {
+      cache = await caches.open("dailylite-bsb-v1:" + new URL(".", location.href).pathname);
+      const stored = await cache.match(url);
+      if (stored) {
+        const data = await stored.json();
+        if (validate(data)) return data;
+        await cache.delete(url);
+      }
+    }
+  } catch (error) {
+    console.warn("BSB offline cache unavailable", error);
+  }
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("BSB request failed");
+  const copy = response.clone();
+  const data = await response.json();
+  if (!validate(data)) throw new Error("Unexpected BSB response");
+  if (cache) {
+    try { await cache.put(url, copy); }
+    catch (error) { console.warn("Could not save BSB chapter for offline reading", error); }
+  }
+  return data;
+}
+
+// Canonical BSB book IDs use USFM identifiers, as documented by the API.
+// The chapter bounds come from the immutable chapter-selection ledger.
+const BSB_CANONICAL_BOOKS = {
+  "GENESIS": {
+    "id": "GEN",
+    "chapters": 50
+  },
+  "EXODUS": {
+    "id": "EXO",
+    "chapters": 40
+  },
+  "LEVITICUS": {
+    "id": "LEV",
+    "chapters": 27
+  },
+  "NUMBERS": {
+    "id": "NUM",
+    "chapters": 36
+  },
+  "DEUTERONOMY": {
+    "id": "DEU",
+    "chapters": 34
+  },
+  "JOSHUA": {
+    "id": "JOS",
+    "chapters": 24
+  },
+  "JUDGES": {
+    "id": "JDG",
+    "chapters": 21
+  },
+  "RUTH": {
+    "id": "RUT",
+    "chapters": 4
+  },
+  "1SAMUEL": {
+    "id": "1SA",
+    "chapters": 31
+  },
+  "2SAMUEL": {
+    "id": "2SA",
+    "chapters": 24
+  },
+  "1KINGS": {
+    "id": "1KI",
+    "chapters": 22
+  },
+  "2KINGS": {
+    "id": "2KI",
+    "chapters": 25
+  },
+  "1CHRONICLES": {
+    "id": "1CH",
+    "chapters": 29
+  },
+  "2CHRONICLES": {
+    "id": "2CH",
+    "chapters": 36
+  },
+  "EZRA": {
+    "id": "EZR",
+    "chapters": 10
+  },
+  "NEHEMIAH": {
+    "id": "NEH",
+    "chapters": 13
+  },
+  "ESTHER": {
+    "id": "EST",
+    "chapters": 10
+  },
+  "JOB": {
+    "id": "JOB",
+    "chapters": 42
+  },
+  "PSALMS": {
+    "id": "PSA",
+    "chapters": 150
+  },
+  "PROVERBS": {
+    "id": "PRO",
+    "chapters": 31
+  },
+  "ECCLESIASTES": {
+    "id": "ECC",
+    "chapters": 12
+  },
+  "SONGOFSOLOMON": {
+    "id": "SNG",
+    "chapters": 8
+  },
+  "ISAIAH": {
+    "id": "ISA",
+    "chapters": 66
+  },
+  "JEREMIAH": {
+    "id": "JER",
+    "chapters": 52
+  },
+  "LAMENTATIONS": {
+    "id": "LAM",
+    "chapters": 5
+  },
+  "EZEKIEL": {
+    "id": "EZK",
+    "chapters": 48
+  },
+  "DANIEL": {
+    "id": "DAN",
+    "chapters": 12
+  },
+  "HOSEA": {
+    "id": "HOS",
+    "chapters": 14
+  },
+  "JOEL": {
+    "id": "JOL",
+    "chapters": 3
+  },
+  "AMOS": {
+    "id": "AMO",
+    "chapters": 9
+  },
+  "OBADIAH": {
+    "id": "OBA",
+    "chapters": 1
+  },
+  "JONAH": {
+    "id": "JON",
+    "chapters": 4
+  },
+  "MICAH": {
+    "id": "MIC",
+    "chapters": 7
+  },
+  "NAHUM": {
+    "id": "NAM",
+    "chapters": 3
+  },
+  "HABAKKUK": {
+    "id": "HAB",
+    "chapters": 3
+  },
+  "ZEPHANIAH": {
+    "id": "ZEP",
+    "chapters": 3
+  },
+  "HAGGAI": {
+    "id": "HAG",
+    "chapters": 2
+  },
+  "ZECHARIAH": {
+    "id": "ZEC",
+    "chapters": 14
+  },
+  "MALACHI": {
+    "id": "MAL",
+    "chapters": 4
+  },
+  "MATTHEW": {
+    "id": "MAT",
+    "chapters": 28
+  },
+  "MARK": {
+    "id": "MRK",
+    "chapters": 16
+  },
+  "LUKE": {
+    "id": "LUK",
+    "chapters": 24
+  },
+  "JOHN": {
+    "id": "JHN",
+    "chapters": 21
+  },
+  "ACTS": {
+    "id": "ACT",
+    "chapters": 28
+  },
+  "ROMANS": {
+    "id": "ROM",
+    "chapters": 16
+  },
+  "1CORINTHIANS": {
+    "id": "1CO",
+    "chapters": 16
+  },
+  "2CORINTHIANS": {
+    "id": "2CO",
+    "chapters": 13
+  },
+  "GALATIANS": {
+    "id": "GAL",
+    "chapters": 6
+  },
+  "EPHESIANS": {
+    "id": "EPH",
+    "chapters": 6
+  },
+  "PHILIPPIANS": {
+    "id": "PHP",
+    "chapters": 4
+  },
+  "COLOSSIANS": {
+    "id": "COL",
+    "chapters": 4
+  },
+  "1THESSALONIANS": {
+    "id": "1TH",
+    "chapters": 5
+  },
+  "2THESSALONIANS": {
+    "id": "2TH",
+    "chapters": 3
+  },
+  "1TIMOTHY": {
+    "id": "1TI",
+    "chapters": 6
+  },
+  "2TIMOTHY": {
+    "id": "2TI",
+    "chapters": 4
+  },
+  "TITUS": {
+    "id": "TIT",
+    "chapters": 3
+  },
+  "PHILEMON": {
+    "id": "PHM",
+    "chapters": 1
+  },
+  "HEBREWS": {
+    "id": "HEB",
+    "chapters": 13
+  },
+  "JAMES": {
+    "id": "JAS",
+    "chapters": 5
+  },
+  "1PETER": {
+    "id": "1PE",
+    "chapters": 5
+  },
+  "2PETER": {
+    "id": "2PE",
+    "chapters": 3
+  },
+  "1JOHN": {
+    "id": "1JN",
+    "chapters": 5
+  },
+  "2JOHN": {
+    "id": "2JN",
+    "chapters": 1
+  },
+  "3JOHN": {
+    "id": "3JN",
+    "chapters": 1
+  },
+  "JUDE": {
+    "id": "JUD",
+    "chapters": 1
+  },
+  "REVELATION": {
+    "id": "REV",
+    "chapters": 22
+  },
+  "PSALM": {
+    "id": "PSA",
+    "chapters": 150
+  },
+  "SONGOFSONGS": {
+    "id": "SNG",
+    "chapters": 8
+  },
+  "CANTICLES": {
+    "id": "SNG",
+    "chapters": 8
+  }
+};
 let bsbBookLookup = null;
 let bookListPromise = null;
 let bsbBookAliases = null;
@@ -301,11 +610,8 @@ function parseReference(reference) {
 function loadBookLookup() {
   if (bsbBookLookup) return Promise.resolve(bsbBookLookup);
   if (bookListPromise) return bookListPromise;
-  bookListPromise = fetch(`${HELLOAO_BASE_URL}/${BSB_TRANSLATION_CODE}/books.json`)
-    .then(res => {
-      if (!res.ok) throw new Error("BSB book list request failed");
-      return res.json();
-    })
+  bookListPromise = fetchBsbJson(`${HELLOAO_BASE_URL}/${BSB_TRANSLATION_CODE}/books.json`,
+    data => Array.isArray(data?.books) && data.books.length > 0)
     .then(data => {
       const books = data?.books || [];
       bsbBookLookup = new Map();
@@ -351,6 +657,8 @@ function loadBookLookup() {
 
 function findBookId(bookName) {
   if (!bookName) return Promise.resolve(null);
+  const canonical = BSB_CANONICAL_BOOKS[normalizeBookKey(bookName)];
+  if (canonical) return Promise.resolve(canonical.id);
   return loadBookLookup().then(lookup => {
     if (!lookup) return null;
     const direct = lookup.get(normalizeBookKey(bookName));
@@ -532,7 +840,25 @@ function savePlanProgress() {
 }
 
 const DWELLING_PLAN_ID = "csv-1770836983614";
+const WHOLE_BIBLE_PLAN_ID = "dwelling-with-god-whole-bible-v2";
+// Exact former readings that the approved selection ledger condensed or skipped.
+const LEGACY_BRIDGE_TARGETS = {
+  "Exodus 36": "Exodus 40",
+  "Exodus 37": "Exodus 40",
+  "Exodus 38": "Exodus 40",
+  "Exodus 39": "Exodus 40",
+  "Leviticus 13": "Leviticus 14",
+  "Numbers 4": "Numbers 5",
+  "Numbers 26": "Numbers 27",
+  "Joshua 15": "Joshua 17",
+  "Joshua 16": "Joshua 17",
+  "Joshua 19": "Joshua 20",
+  "Isaiah 37": "Isaiah 38",
+  "Isaiah 39": "Isaiah 40"
+};
 let meditationWeeks = {};
+let wholeBibleMeditationWeeks = {};
+let meditationChoice = null;
 let bundledReadingIntros = new Map();
 
 function readingIntroKey(entry, body) {
@@ -562,18 +888,61 @@ async function loadBundledJson(path) {
 }
 
 async function loadDefaultPlan() {
-  try {
-    const response = await fetch("./dwelling-with-god.json");
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const plan = await response.json();
-    if (!plan.id || !Array.isArray(plan.entries) || plan.entries.length === 0) {
-      throw new Error("Invalid default study");
+  const plan = await loadBundledJson("./dwelling-with-god-whole-bible.json");
+  if (plan?.id !== WHOLE_BIBLE_PLAN_ID || plan.version !== 2 ||
+      !Array.isArray(plan.entries) || plan.entries.length !== 1134) return null;
+  return { ...plan, startDate: getTodayIso() };
+}
+
+// Local originals are never overwritten. Only a known, unedited legacy plan
+// switches automatically; an edited plan remains active with its own progress.
+function isUneditedLegacyPlan(local, original) {
+  if (!local || !original || local.id !== DWELLING_PLAN_ID ||
+      local.name !== original.name || local.entries?.length !== original.entries?.length) return false;
+  return local.entries.every((entry, i) => {
+    const base = original.entries[i];
+    return entry && ["reference", "dayIndex", "title", "questions", "prayer"].every(key => entry[key] === base[key]) &&
+      (entry.body === base.body || (typeof base.previousBody === "string" && entry.body === base.previousBody)) &&
+      Object.keys(entry).every(key => ["date", "previousBody", ...Object.keys(base)].includes(key));
+  });
+}
+
+function migrationCursor(legacy, revised, progress) {
+  if (!legacy?.entries?.length || !revised?.entries?.length) return null;
+  const saved = progress[legacy.id];
+  const savedIndex = Number.isInteger(saved) && saved >= 0 && saved < legacy.entries.length ? saved : -1;
+  const index = Math.max(savedIndex, findTodayEntryIndex(legacy));
+  const from = legacy.entries[index]?.reference;
+  const target = revised.entries.some(e => e.reference === from) ? from : LEGACY_BRIDGE_TARGETS[from];
+  const toIndex = revised.entries.findIndex(e => e.reference === target);
+  if (toIndex < 0) return null;
+  return { from, reference: target, index: toIndex, exact: from === target };
+}
+
+// Pure initialization decision. Writes are performed by init only after the
+// expanded plan is saved; the original plan and its progress remain intact.
+function prepareWholeBibleMigration(plans, activeId, progress, revised, original) {
+  if (!revised || plans.some(p => p.id === WHOLE_BIBLE_PLAN_ID)) return { plans, activeId, progress };
+  const legacy = plans.find(p => p.id === DWELLING_PLAN_ID);
+  // If the legacy bundle is temporarily unavailable, defer migration.
+  if (legacy && !original) return { plans, activeId, progress };
+  const added = clonePlan(revised);
+  const nextProgress = { ...progress };
+  let nextActive = activeId;
+  if (legacy) {
+    const cursor = migrationCursor(legacy, added, progress);
+    if (cursor) {
+      added.startDate = shiftIsoDate(getTodayIso(), -cursor.index);
+      nextProgress[added.id] = { reference: cursor.reference };
+      // A condensed chapter is not equivalent to a completed full chapter.
+      // Keep that reader on the original unless they explicitly select the revision.
+      if (activeId === legacy.id && cursor.exact && isUneditedLegacyPlan(legacy, original)) {
+        nextActive = added.id;
+      }
     }
-    return { ...plan, startDate: getTodayIso() };
-  } catch (error) {
-    console.warn("Could not load the bundled study", error);
-    return null;
   }
+  if (!nextActive || !plans.some(p => p.id === nextActive)) nextActive = added.id;
+  return { plans: [added, ...plans], activeId: nextActive, progress: nextProgress };
 }
 
 function loadPlans(defaultPlan) {
@@ -729,6 +1098,11 @@ function updateFontControlLabels() {
 function getSavedEntryIndex(planId) {
   if (!planId || !state.planProgress) return null;
   const value = state.planProgress[planId];
+  if (value && typeof value.reference === "string") {
+    const plan = findPlanById(state.plans, planId);
+    const index = plan?.entries?.findIndex(e => e.reference === value.reference);
+    return Number.isInteger(index) && index >= 0 ? index : null;
+  }
   return typeof value === "number" ? value : null;
 }
 
@@ -759,7 +1133,9 @@ function persistPlanProgress() {
   if (!state.planProgress) {
     state.planProgress = {};
   }
-  state.planProgress[plan.id] = state.currentEntryIndex;
+  const reference = plan.entries[state.currentEntryIndex]?.reference;
+  state.planProgress[plan.id] = plan.id === WHOLE_BIBLE_PLAN_ID && reference
+    ? { reference } : state.currentEntryIndex;
   savePlanProgress();
 }
 
@@ -820,23 +1196,22 @@ function findPlanById(plans, id) {
 
 function callBsbApi(reference) {
   const parsed = parseReference(reference);
-  if (!parsed) return Promise.resolve(null);
+  if (!parsed || parsed.chapter < 1) return Promise.resolve(null);
+  const canonical = BSB_CANONICAL_BOOKS[normalizeBookKey(parsed.bookName)];
+  if (canonical && parsed.chapter > canonical.chapters) return Promise.resolve(null);
 
   const normalized = reference.trim();
   const cached = bsbCache.get(normalized);
   if (cached) return Promise.resolve(cached);
 
-  lastBsbRequest = normalized;
-
   return findBookId(parsed.bookName)
     .then(bookId => {
       if (!bookId) return null;
-      return fetch(`${HELLOAO_BASE_URL}/${BSB_TRANSLATION_CODE}/${bookId}/${parsed.chapter}.json`);
-    })
-    .then(res => {
-      if (!res) return null;
-      if (!res.ok) throw new Error("BSB chapter request failed");
-      return res.json();
+      return fetchBsbJson(`${HELLOAO_BASE_URL}/${BSB_TRANSLATION_CODE}/${bookId}/${parsed.chapter}.json`,
+        data => data?.translation?.id === BSB_TRANSLATION_CODE && data?.book?.id === bookId &&
+          Number(data?.chapter?.number) === parsed.chapter &&
+          Array.isArray(data?.chapter?.content) &&
+          data.chapter.content.some(block => block?.type === "verse"));
     })
     .then(data => {
       const chapterInfo = extractVersesFromChapter(data?.chapter, parsed.start, parsed.end);
@@ -884,30 +1259,47 @@ function showBsbText(payload, reference = "") {
   setupListen(payload, reference || lastBsbRequest || "");
 }
 
+function setScriptureStatus(message) {
+  const status = document.getElementById("scriptureStatus");
+  if (!status) return;
+  status.textContent = message;
+  status.hidden = !message;
+}
+
+let bsbRequestGeneration = 0;
 function renderBsbText(reference) {
-  if (!reference) {
+  const generation = ++bsbRequestGeneration;
+  lastBsbRequest = reference?.trim() || null;
+  if (!lastBsbRequest) {
     hideBsbSection();
+    setScriptureStatus("");
     return;
   }
-  const normalized = reference.trim();
-  if (normalized === lastBsbRequest && bsbCache.has(normalized)) {
+  const normalized = lastBsbRequest;
+  if (bsbCache.has(normalized)) {
+    setScriptureStatus("");
     showBsbText(bsbCache.get(normalized), normalized);
     return;
   }
-
-  const performRemote = () => {
-    callBsbApi(normalized).then(text => {
-      if (reference.trim() !== lastBsbRequest) return;
-      showBsbText(text, normalized);
-    });
-  };
-  performRemote();
+  hideBsbSection();
+  setScriptureStatus("Loading Scripture…");
+  callBsbApi(normalized).then(text => {
+    if (generation !== bsbRequestGeneration) return;
+    showBsbText(text, normalized);
+    setScriptureStatus(text?.html ? "" :
+      "This chapter is not available right now. Connect to the internet to load Scripture that has not been saved on this device.");
+  });
 }
 
-function renderBodyText(rawText) {
+function renderBodyText(rawText, contextNote) {
   const container = document.getElementById("readingBody");
   if (!container) return;
   container.textContent = rawText || "";
+  const context = document.getElementById("readingContextNote");
+  if (context) {
+    context.hidden = !contextNote;
+    document.getElementById("readingContextText").textContent = contextNote || "";
+  }
 }
 
 let walkOpen = false;
@@ -942,11 +1334,47 @@ function applyWalkOpen() {
 function renderMeditation(plan, entry) {
   const panel = document.getElementById("meditation");
   const day = entry?.dayIndex;
-  const firstDay = day >= 385 ? 385 : 1;
+  const revised = plan?.id === WHOLE_BIBLE_PLAN_ID;
+  const firstDay = !revised && day >= 385 ? 385 : 1;
   const start = Number.isInteger(day) && day >= firstDay
     ? day - (day - firstDay) % 7
     : null;
-  const week = plan?.id === DWELLING_PLAN_ID ? meditationWeeks[start] : null;
+  const group = revised ? wholeBibleMeditationWeeks[start] || [] : [];
+  const groupKey = revised ? `whole-bible-${start}` : start;
+  const select = document.getElementById("meditationChoice");
+  const choiceLabel = document.getElementById("meditationChoiceLabel");
+  let week = plan?.id === DWELLING_PLAN_ID ? meditationWeeks[start] : null;
+  if (group.length) {
+    // All meditations stay accessible; prefer the closest chapter unless the
+    // reader has made a choice for this week.
+    if (meditationChoice?.key !== groupKey) {
+      meditationChoice = { key: groupKey, index: group.reduce((best, item, i) =>
+        Math.abs(item.anchorDay - day) < Math.abs(group[best].anchorDay - day) ? i : best, 0) };
+    }
+    week = group[meditationChoice.index] || group[0];
+  } else {
+    meditationChoice = null;
+  }
+  if (select && choiceLabel) {
+    choiceLabel.hidden = group.length <= 1;
+    select.replaceChildren();
+    if (group.length > 1) {
+      group.forEach((item, i) => {
+        const option = document.createElement("option");
+        option.value = String(i);
+        option.textContent = item.title + " · " + item.anchorReference;
+        select.appendChild(option);
+      });
+      select.value = String(meditationChoice.index);
+      select.onchange = () => {
+        meditationChoice = { key: groupKey, index: Number(select.value) };
+        renderMeditation(plan, entry);
+        walkOpen = true;
+        applyWalkOpen();
+      };
+    }
+  }
+  const weekKey = revised && week ? `${groupKey}-${week.originalWeekStart}` : start;
   panel.hidden = !week;
   // The day's own title and devotional always show; the walk sits above them.
   document.getElementById("readingTitleRow").hidden = false;
@@ -961,7 +1389,7 @@ function renderMeditation(plan, entry) {
 
   document.getElementById("meditationTitle").textContent = week.title;
   document.getElementById("meditationReference").textContent = week.reference;
-  document.getElementById("meditationConnection").textContent = week.studyConnection;
+  document.getElementById("meditationConnection").textContent = week.studyConnection || "";
   const verseContext = document.getElementById("meditationVerseContext");
   verseContext.textContent = week.verseContext || "";
   verseContext.hidden = !week.verseContext;
@@ -976,15 +1404,15 @@ function renderMeditation(plan, entry) {
 
   // The walk stays folded to one line so the day's reading leads. It opens by
   // itself on the first day of a new week, until it is folded away.
-  if (shownMeditationWeek !== start) {
-    shownMeditationWeek = start;
+  if (shownMeditationWeek !== weekKey) {
+    shownMeditationWeek = weekKey;
     contextPanel.open = false;
-    walkOpen = dayOfWeek === 0 && !readWalkSeen(start);
+    walkOpen = dayOfWeek === 0 && !readWalkSeen(weekKey);
   }
   document.getElementById("walkStripPhrase").textContent = `“${phrase.quote}”`;
   document.getElementById("walkStrip").onclick = () => {
     walkOpen = !walkOpen;
-    if (!walkOpen) markWalkSeen(start);
+    if (!walkOpen) markWalkSeen(weekKey);
     applyWalkOpen();
   };
   applyWalkOpen();
@@ -1023,16 +1451,14 @@ function renderCurrentEntry() {
   if (!plan || !Array.isArray(plan.entries) || plan.entries.length === 0) {
     readingTitle.textContent = "No reading for today";
     scriptureReference.textContent = "";
-    readingBody.textContent =
-      "There is no entry for today in the active plan.\n\n" +
-      "You can add one via the plan editor below.";
+    renderBodyText("There is no entry for today in the active plan.\n\nYou can add one via the plan editor below.");
     readingQuestions.textContent = "";
     readingPrayer.textContent = "";
     readingFooter.textContent = "";
     readingDate.textContent = formatDisplayDate(todayIso);
     updateProgressDisplay(0, 0);
     updateNavigationButtons(0);
-    hideBsbSection();
+    renderBsbText(null);
     renderMeditation(null, null);
     return;
   }
@@ -1044,7 +1470,7 @@ function renderCurrentEntry() {
   readingTitle.textContent = entry?.title || "Untitled";
   const reference = entry?.reference || "";
   scriptureReference.textContent = reference ? ` · ${reference}` : "";
-  renderBodyText(getReadingIntro(plan, entry));
+  renderBodyText(getReadingIntro(plan, entry), entry?.contextNote);
   readingQuestions.textContent = entry?.questions || "";
   readingPrayer.textContent = entry?.prayer || "";
 
@@ -1081,6 +1507,7 @@ function findTodayEntryIndex(plan) {
       if (dayIndex > 0) {
         const byDayIndex = entries.findIndex(e => e.dayIndex === dayIndex);
         if (byDayIndex >= 0) return byDayIndex;
+        if (plan.id === WHOLE_BIBLE_PLAN_ID && dayIndex > entries.length) return entries.length - 1;
       }
     }
   }
@@ -1193,23 +1620,41 @@ let lastBsbRequest = null;
 
 async function init() {
   initListen();
-  const [defaultPlan, meditations] = await Promise.all([
+  const [defaultPlan, original, meditations, wholeMeditations] = await Promise.all([
     loadDefaultPlan(),
-    loadBundledJson("meditations.json")
+    loadBundledJson("dwelling-with-god.json"),
+    loadBundledJson("meditations.json"),
+    loadBundledJson("meditations-whole-bible.json")
   ]);
-  if (meditations?.version === 1 && meditations.weeks) {
-    meditationWeeks = meditations.weeks;
+  if (meditations?.version === 1 && meditations.weeks) meditationWeeks = meditations.weeks;
+  if (wholeMeditations?.version === 2 && wholeMeditations.planId === WHOLE_BIBLE_PLAN_ID) {
+    wholeBibleMeditationWeeks = wholeMeditations.weeks || {};
   }
-  bundledReadingIntros = new Map((defaultPlan?.entries ?? [])
+  bundledReadingIntros = new Map((original?.entries ?? [])
     .filter(entry => typeof entry.previousBody === "string")
     .map(entry => [readingIntroKey(entry, entry.previousBody), entry.body]));
-  state.plans = loadPlans(defaultPlan);
-  state.activePlanId = loadActivePlanId(state.plans, defaultPlan);
-  state.planProgress = loadPlanProgress();
-  state.currentEntryIndex = getInitialEntryIndexForPlan(getCurrentPlan());
-  if (state.currentEntryIndex >= 0) {
-    persistPlanProgress();
+  const storedPlans = readStoredPlans();
+  const originalProgress = loadPlanProgress();
+  const storedActiveId = localStorage.getItem(STORAGE_KEY_ACTIVE);
+  const existingActive = storedPlans.some(p => p.id === storedActiveId) ? storedActiveId : null;
+  const initial = prepareWholeBibleMigration(storedPlans, existingActive, originalProgress, defaultPlan, original);
+  state.plans = initial.plans.length ? initial.plans : loadPlans(original ? { ...original, startDate: getTodayIso() } : null);
+  state.activePlanId = initial.activeId || loadActivePlanId(state.plans, defaultPlan);
+  state.planProgress = initial.progress;
+  // Save the new plan before writing its active ID or cursor. If storage is full
+  // leave the former on-disk plan untouched and continue with it.
+  try {
+    savePlans(state.plans);
+  } catch (error) {
+    console.warn("Could not save revised study; keeping existing plans", error);
+    if (storedPlans.length) {
+      state.plans = storedPlans;
+      state.activePlanId = existingActive || storedPlans[0].id;
+      state.planProgress = originalProgress;
+    }
   }
+  state.currentEntryIndex = getInitialEntryIndexForPlan(getCurrentPlan());
+  if (state.currentEntryIndex >= 0) persistPlanProgress();
   state.themeMode = loadThemeMode();
   applyTheme(state.themeMode);
   const savedSettings = loadDisplaySettings();
@@ -1217,11 +1662,12 @@ async function init() {
     state.displaySettings = savedSettings;
   }
   applyDisplaySettings(state.displaySettings);
-  savePlans(state.plans);
-  saveActivePlanId(state.activePlanId);
+  try { saveActivePlanId(state.activePlanId); } catch (error) {
+    console.warn("Could not save active plan", error);
+  }
 
   setupPlanSelect();
-  wireMenu(defaultPlan);
+  wireMenu(defaultPlan || findPlanById(state.plans, WHOLE_BIBLE_PLAN_ID) || (original ? { ...original, startDate: getTodayIso() } : null));
   wireEditor();
   setupPlanUpload();
   wireUploadShortcut();
@@ -1243,7 +1689,8 @@ function setupPlanSelect() {
   state.plans.forEach(plan => {
     const opt = document.createElement("option");
     opt.value = plan.id;
-    opt.textContent = formatPlanName(plan.name) || plan.name || "Untitled Plan";
+    opt.textContent = (formatPlanName(plan.name) || plan.name || "Untitled Plan") +
+      (plan.id === DWELLING_PLAN_ID && state.plans.some(p => p.id === WHOLE_BIBLE_PLAN_ID) ? " (Original)" : "");
     opt.dataset.planId = plan.id;
     if (plan.id === state.activePlanId) opt.selected = true;
     select.appendChild(opt);
@@ -1305,6 +1752,7 @@ function wireMenu(defaultPlan) {
 
   resetSampleBtn.disabled = !defaultPlan;
   resetSampleBtn.addEventListener("click", () => {
+    if (!defaultPlan) return;
     const plan = findPlanById(state.plans, defaultPlan.id);
     if (!plan) state.plans.unshift(clonePlan(defaultPlan));
     state.activePlanId = defaultPlan.id;
@@ -1322,6 +1770,13 @@ function wireMenu(defaultPlan) {
     if (!plan || !Array.isArray(plan.entries) || plan.entries.length === 0) {
       showToast("No active plan entries to reset");
       return;
+    }
+    if (plan.id === WHOLE_BIBLE_PLAN_ID) {
+      // Reset the calendar as well as the saved cursor so a reload does not
+      // immediately jump back to the former date-based position.
+      plan.startDate = getTodayIso();
+      plan.entries.forEach(entry => { delete entry.date; });
+      savePlans(state.plans);
     }
     state.currentEntryIndex = -1;
     setEntryIndex(0);
@@ -2119,27 +2574,13 @@ function showToast(message) {
   }, 2200);
 }
 
-// Init on load
-// Daily Lite doesn't use a service worker. Remove any left over from older
-// versions, since a stale one can block the stylesheet and data from loading.
-function removeStaleServiceWorkers() {
+// Offline shell is optional and never blocks online startup.
+function registerOfflineShell() {
   if (!("serviceWorker" in navigator)) return;
-  navigator.serviceWorker
-    .getRegistrations()
-    .then(registrations => {
-      if (!registrations.length) return;
-      return Promise.all(registrations.map(reg => reg.unregister()))
-        .then(() => ("caches" in window ? caches.keys() : []))
-        .then(keys => Promise.all(keys.map(key => caches.delete(key))))
-        .then(() => {
-          if (!sessionStorage.getItem("dailylite_sw_cleared")) {
-            sessionStorage.setItem("dailylite_sw_cleared", "1");
-            window.location.reload();
-          }
-        });
-    })
-    .catch(() => {});
+  navigator.serviceWorker.register("./serviceworker.js").catch(error => {
+    console.warn("Offline shell could not be installed", error);
+  });
 }
 
-removeStaleServiceWorkers();
+registerOfflineShell();
 document.addEventListener("DOMContentLoaded", init);

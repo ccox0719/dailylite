@@ -1,32 +1,60 @@
 {
   "version": 1,
-  "status": "in-progress",
+  "status": "content-complete",
   "selectionBlobSha": "5a5be94223a2bce72c626fdce5f1f312442c85dc",
   "stagedFile": "restoration/staged-readings.json",
-  "stagedBlobSha": "afefe8fcaf665136e19bdf6d4bfdc37556370aa7",
-  "completedCount": 310,
+  "stagedBlobSha": "f91fe79d864ae23b3c465b4327786cd27094b9e8",
+  "completedCount": 1134,
   "total": 1134,
   "lastCompleted": {
-    "dayIndex": 310,
-    "reference": "Joshua 21",
+    "dayIndex": 1134,
+    "reference": "Revelation 22",
     "decision": "keep",
     "existingDays": [
-      309
+      795
     ]
   },
-  "next": {
-    "dayIndex": 311,
-    "reference": "Joshua 22",
-    "decision": "keep",
-    "existingDays": [
-      310
-    ]
-  },
+  "next": null,
   "verifiedChecks": [
     "exact ledger prefix",
     "unique references and day indices",
     "complete title/body/question/prayer fields",
     "required contextual bridges separate from chapter summaries",
     "remote staged readback matches"
-  ]
+  ],
+  "integration": {
+    "status": "review-ready",
+    "planFile": "dwelling-with-god-whole-bible.json",
+    "planBlobSha": "2aeeb348df8752487bbf0c6332a5a40de7862032",
+    "planId": "dwelling-with-god-whole-bible-v2",
+    "meditationsFile": "meditations-whole-bible.json",
+    "meditationsBlobSha": "278a304a4417a883673db78d7ca4e64dc1c73ad2",
+    "meditationsCount": 117,
+    "weekGroups": 99,
+    "multipleMeditationWeeks": 16,
+    "remaining": [
+      "Chris reviews pull request; no further substantive changes, merge, or deployment without approval."
+    ],
+    "appCommit": "51cc0108e0db681ed26d755f1e5a6227ef9d75ff",
+    "verifiedIntegrationChecks": [
+      "Node syntax check on app.js",
+      "Node VM tests across all 816 former cursor positions, exact and omitted references, custom plan preservation, migration idempotence, reference persistence, bounds, context UI, all grouped meditations and full-chapter parser",
+      "GitHub readback of all 3 integration files",
+      "Exact staged and bundled ledger sequence remains unchanged",
+      "Node syntax checks app.js and serviceworker.js",
+      "Node offline tests: exact ledger/bundle 1,134 unique references, 55 omissions and bridge targets, 117 preserved meditations, shell installation/failure simulation, cache scope isolation, exact BSB identity and chapter bounds, offline saved and unsaved chapter, stale navigation request protection",
+      "GitHub readback of offline code and browser CI files",
+      "GitHub Actions run 50934435721: all syntax, restoration, offline Node and Chromium browser tests passed",
+      "Live BSB book index: all 66 IDs and chapter bounds verified",
+      "Remote staged and bundled entries match the authoritative 1,134-reading sequence exactly; branch differs from tested code only in checkpoint metadata"
+    ],
+    "offlineCommit": "ba6bc7830f875a28e72a6f40cb573ffc26fc8966",
+    "browserTestCommit": "243c730b3e248d34f4a8a8b98d56020133022f1c",
+    "browserWorkflowRun": 50934435721,
+    "browserWorkflowConclusion": "success",
+    "pullRequest": {
+      "number": 2,
+      "url": "https://github.com/ccox0719/dailylite/pull/2"
+    }
+  }
 }

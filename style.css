@@ -1762,3 +1762,15 @@ body.dark-mode .reading-body {
 .meditation:not([hidden]) ~ .reading-note-label + .reading-body {
   margin-top: 0;
 }
+
+/* Essential header controls remain visible without the external icon font. */
+.icon-btn .bi-list::before,
+.icon-btn .bi-moon-stars::before,
+.icon-btn .bi-sun::before,
+.icon-btn .bi-cloud-arrow-up::before,
+.icon-btn .bi-download::before { font-family: system-ui, sans-serif !important; font-style: normal; }
+.icon-btn .bi-list::before { content: "☰"; }
+.icon-btn .bi-moon-stars::before { content: "☾"; }
+.icon-btn .bi-sun::before { content: "☀"; }
+.icon-btn .bi-cloud-arrow-up::before { content: "↥"; }
+.icon-btn .bi-download::before { content: "↓"; }
