@@ -23,7 +23,7 @@
     "remote staged readback matches"
   ],
   "integration": {
-    "status": "app-integrated-offline-and-browser-testing-pending",
+    "status": "offline-implemented-browser-ci-pending",
     "planFile": "dwelling-with-god-whole-bible.json",
     "planBlobSha": "2aeeb348df8752487bbf0c6332a5a40de7862032",
     "planId": "dwelling-with-god-whole-bible-v2",
@@ -33,16 +33,21 @@
     "weekGroups": 99,
     "multipleMeditationWeeks": 16,
     "remaining": [
-      "Implement explicit offline support (current app unregisters service workers; BSB network-only). Use version-scoped cache and provide clear unavailable chapter status; do not delete unrelated caches.",
-      "Test actual browser navigation, reload, migration and offline behavior. Local Chromium launcher lacked its binary; Node VM tests passed but are not full browser tests. A durable test file is restoration-tests.cjs.",
-      "Review BSB lookup for all 66 books and valid chapter bounds against data; verify duplicate and omission bridges, storage failure recovery and no regressions; open PR only when fully tested."
+      "Wait for GitHub Actions run 50934023231; check browser and live BSB index validation. Fix failures and rerun until green. Local Chromium still unavailable.",
+      "Review migration storage failure and any browser navigation or offline issues found in CI. Open PR only when verified; do not merge/deploy."
     ],
     "appCommit": "51cc0108e0db681ed26d755f1e5a6227ef9d75ff",
     "verifiedIntegrationChecks": [
       "Node syntax check on app.js",
       "Node VM tests across all 816 former cursor positions, exact and omitted references, custom plan preservation, migration idempotence, reference persistence, bounds, context UI, all grouped meditations and full-chapter parser",
       "GitHub readback of all 3 integration files",
-      "Exact staged and bundled ledger sequence remains unchanged"
-    ]
+      "Exact staged and bundled ledger sequence remains unchanged",
+      "Node syntax checks app.js and serviceworker.js",
+      "Node offline tests: exact ledger/bundle 1,134 unique references, 55 omissions and bridge targets, 117 preserved meditations, shell installation/failure simulation, cache scope isolation, exact BSB identity and chapter bounds, offline saved and unsaved chapter, stale navigation request protection",
+      "GitHub readback of offline code and browser CI files"
+    ],
+    "offlineCommit": "ba6bc7830f875a28e72a6f40cb573ffc26fc8966",
+    "browserTestCommit": "9527a5469090c808d740157ca2dd96bb1fe50489",
+    "browserWorkflowRun": 50934023231
   }
 }
