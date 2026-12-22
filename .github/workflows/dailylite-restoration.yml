@@ -1,0 +1,31 @@
+name: DailyLite restoration checks
+on:
+  push:
+    branches:
+      - restoration/whole-bible-plan
+  pull_request:
+    paths:
+      - app.js
+      - index.html
+      - serviceworker.js
+      - style.css
+      - dwelling-with-god*.json
+      - meditations*.json
+      - '*-tests.cjs'
+      - 'restoration/**'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check app.js && node --check serviceworker.js
+      - run: node restoration-tests.cjs && node offline-tests.cjs
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node browser-tests.cjs
