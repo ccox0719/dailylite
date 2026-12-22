@@ -33,8 +33,8 @@
     "weekGroups": 99,
     "multipleMeditationWeeks": 16,
     "remaining": [
-      "Wait for GitHub Actions run 50934023231; check browser and live BSB index validation. Fix failures and rerun until green. Local Chromium still unavailable.",
-      "Review migration storage failure and any browser navigation or offline issues found in CI. Open PR only when verified; do not merge/deploy."
+      "GitHub Actions run 50934149140 on pinned Ubuntu 24.04 runner is pending. First run 50934023231 passed Node tests but Playwright 1.56.1 could not install on ubuntu-latest (26.04). Check actual browser and live BSB tests; fix any failures.",
+      "Review storage failure handling and remaining navigation/offline issues; open PR only after tests pass. No merge/deploy."
     ],
     "appCommit": "51cc0108e0db681ed26d755f1e5a6227ef9d75ff",
     "verifiedIntegrationChecks": [
@@ -47,7 +47,7 @@
       "GitHub readback of offline code and browser CI files"
     ],
     "offlineCommit": "ba6bc7830f875a28e72a6f40cb573ffc26fc8966",
-    "browserTestCommit": "9527a5469090c808d740157ca2dd96bb1fe50489",
-    "browserWorkflowRun": 50934023231
+    "browserTestCommit": "934d3274d85b6117ff1865f683c793df3e5662b7",
+    "browserWorkflowRun": 50934149140
   }
 }
