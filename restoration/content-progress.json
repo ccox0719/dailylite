@@ -23,7 +23,7 @@
     "remote staged readback matches"
   ],
   "integration": {
-    "status": "verified-pr-ready",
+    "status": "review-ready",
     "planFile": "dwelling-with-god-whole-bible.json",
     "planBlobSha": "2aeeb348df8752487bbf0c6332a5a40de7862032",
     "planId": "dwelling-with-god-whole-bible-v2",
@@ -33,7 +33,7 @@
     "weekGroups": 99,
     "multipleMeditationWeeks": 16,
     "remaining": [
-      "Open pull request for Chris; no merge or deployment."
+      "Chris reviews pull request; no further substantive changes, merge, or deployment without approval."
     ],
     "appCommit": "51cc0108e0db681ed26d755f1e5a6227ef9d75ff",
     "verifiedIntegrationChecks": [
@@ -51,6 +51,10 @@
     "offlineCommit": "ba6bc7830f875a28e72a6f40cb573ffc26fc8966",
     "browserTestCommit": "243c730b3e248d34f4a8a8b98d56020133022f1c",
     "browserWorkflowRun": 50934435721,
-    "browserWorkflowConclusion": "success"
+    "browserWorkflowConclusion": "success",
+    "pullRequest": {
+      "number": 2,
+      "url": "https://github.com/ccox0719/dailylite/pull/2"
+    }
   }
 }
